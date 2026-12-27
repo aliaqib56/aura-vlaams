@@ -90,7 +90,11 @@ class _ScenarioTile extends StatelessWidget {
                   color: accent.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(_iconForDomain(scenario.domain), color: accent, size: 28),
+                child: Icon(
+                  _iconForDomain(scenario.domain),
+                  color: accent,
+                  size: 28,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -116,14 +120,18 @@ class _ScenarioTile extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       scenario.subtitle,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(fontSize: 13),
                     ),
                     const SizedBox(height: 6),
                     Wrap(
                       spacing: 8,
                       children: [
                         _MiniTag(text: scenario.locationBadge, color: accent),
-                        _MiniTag(text: scenario.difficultyLabel, color: AuraColors.skyCyan),
+                        _MiniTag(
+                          text: scenario.difficultyLabel,
+                          color: AuraColors.skyCyan,
+                        ),
                       ],
                     ),
                   ],
@@ -173,7 +181,11 @@ class _MiniTag extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: color,
+        ),
       ),
     );
   }
@@ -264,7 +276,9 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
         final c = widget.controller;
         final isDark = Theme.of(context).brightness == Brightness.dark;
         final t = _turn;
-        final activeLine = c.tussentaalLevel == 0 ? t.clearText : t.tussentaalText;
+        final activeLine = c.tussentaalLevel == 0
+            ? t.clearText
+            : t.tussentaalText;
         final decoded = _decoder.decode(
           activeLine,
           knownClearDutch: t.clearText,
@@ -330,9 +344,7 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                       ),
                       Text(
                         'Je hoort vaak: "${_selectedHotspot!.tussentaalSample}"',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
+                        style: Theme.of(context).textTheme.bodyMedium
                             ?.copyWith(fontSize: 12.5),
                       ),
                     ],
@@ -347,7 +359,9 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                   color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: isDark ? AuraColors.borderDark : AuraColors.borderLight,
+                    color: isDark
+                        ? AuraColors.borderDark
+                        : AuraColors.borderLight,
                   ),
                 ),
                 child: Column(
@@ -390,10 +404,8 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                     const SizedBox(height: 8),
                     Text(
                       t.englishText,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontStyle: FontStyle.italic,
-                            fontSize: 13,
-                          ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(fontStyle: FontStyle.italic, fontSize: 13),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -409,14 +421,23 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                       spacing: 8,
                       children: [
                         OutlinedButton.icon(
-                          onPressed: () =>
-                              c.triggerAcousticZoom(decoded, 1, messageId: msgId),
-                          icon: const Icon(Icons.slow_motion_video_rounded, size: 16),
+                          onPressed: () => c.triggerAcousticZoom(
+                            decoded,
+                            1,
+                            messageId: msgId,
+                          ),
+                          icon: const Icon(
+                            Icons.slow_motion_video_rounded,
+                            size: 16,
+                          ),
                           label: const Text('Traag in blokken'),
                         ),
                         OutlinedButton.icon(
-                          onPressed: () =>
-                              c.triggerAcousticZoom(decoded, 2, messageId: msgId),
+                          onPressed: () => c.triggerAcousticZoom(
+                            decoded,
+                            2,
+                            messageId: msgId,
+                          ),
                           icon: const Icon(Icons.translate_rounded, size: 16),
                           label: const Text('Standaard NL'),
                         ),
@@ -491,7 +512,9 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                 for (final opt in t.suggestedReplies)
                   Card(
                     margin: const EdgeInsets.only(bottom: 8),
-                    color: isDark ? AuraColors.surfaceDark : AuraColors.surfaceLight,
+                    color: isDark
+                        ? AuraColors.surfaceDark
+                        : AuraColors.surfaceLight,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                       side: BorderSide(
@@ -519,9 +542,14 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                                 ),
                                 IconButton(
                                   visualDensity: VisualDensity.compact,
-                                  onPressed: () =>
-                                      c.speakText(opt.labelVlaams, overrideRate: 0.80),
-                                  icon: const Icon(Icons.volume_up_rounded, size: 18),
+                                  onPressed: () => c.speakText(
+                                    opt.labelVlaams,
+                                    overrideRate: 0.80,
+                                  ),
+                                  icon: const Icon(
+                                    Icons.volume_up_rounded,
+                                    size: 18,
+                                  ),
                                 ),
                               ],
                             ),
@@ -534,9 +562,7 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                             ),
                             Text(
                               opt.english,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
+                              style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(fontSize: 12.5),
                             ),
                           ],
@@ -552,7 +578,8 @@ class _ScenarioPracticePageState extends State<ScenarioPracticePage> {
                         controller: _customCtrl,
                         onSubmitted: (_) => _submitCustomReply(),
                         decoration: const InputDecoration(
-                          hintText: 'Of typ uw eigen antwoord (ook kort/gebroken)...',
+                          hintText:
+                              'Of typ uw eigen antwoord (ook kort/gebroken)...',
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),

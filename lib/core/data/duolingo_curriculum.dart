@@ -25,7 +25,8 @@ class DuolingoCurriculum {
             LessonExercise(
               id: 'u1_l1_e1',
               type: ExerciseType.listenPick,
-              promptTitle: 'Luister naar de Vlaamse begroeting. Wat betekent dit?',
+              promptTitle:
+                  'Luister naar de Vlaamse begroeting. Wat betekent dit?',
               vlaamsTarget: 'Goeiedag! Alles goe me u?',
               clearDutch: 'Goedendag! Alles goed met u?',
               englishMeaning: 'Good day! Is everything good with you?',
@@ -45,8 +46,19 @@ class DuolingoCurriculum {
               vlaamsTarget: 'Spreek alstublieft een beetje trager.',
               clearDutch: 'Spreekt u alstublieft een beetje langzamer.',
               englishMeaning: 'Please speak a little slower.',
-              wordBank: ['een beetje', 'Spreek', 'trager.', 'alstublieft', 'morgen'],
-              correctWordOrder: ['Spreek', 'alstublieft', 'een beetje', 'trager.'],
+              wordBank: [
+                'een beetje',
+                'Spreek',
+                'trager.',
+                'alstublieft',
+                'morgen',
+              ],
+              correctWordOrder: [
+                'Spreek',
+                'alstublieft',
+                'een beetje',
+                'trager.',
+              ],
               tip: 'Uw belangrijkste zin in Vlaanderen als iemand te snel praat!',
             ),
             LessonExercise(
@@ -57,7 +69,12 @@ class DuolingoCurriculum {
               clearDutch: 'Dank u wel! Alsjeblieft!',
               englishMeaning: 'Thank you! Please!',
               matchLeft: ['Merci', 'Alstublieft', 'Plezant', 'Goesting'],
-              matchRight: ['Thank you', 'Please / Here you go', 'Fun / Nice', 'Craving / Mood'],
+              matchRight: [
+                'Thank you',
+                'Please / Here you go',
+                'Fun / Nice',
+                'Craving / Mood',
+              ],
               tip: 'Deze 4 woorden hoort ge elke dag in heel België.',
             ),
             LessonExercise(
@@ -68,7 +85,8 @@ class DuolingoCurriculum {
               clearDutch: 'Goedendag, dank u wel en tot volgende week!',
               englishMeaning: 'Good day, thank you and see you next week!',
               phoneticHint: 'KHOO-yuh-dakh, mehr-SEE!',
-              tip: 'Spreek rustig en duidelijk. Het hoeft niet perfect te zijn.',
+              tip:
+                  'Spreek rustig en duidelijk. Het hoeft niet perfect te zijn.',
             ),
           ],
         ),
@@ -113,11 +131,24 @@ class DuolingoCurriculum {
               id: 'u1_l2_e3',
               type: ExerciseType.buildSentence,
               promptTitle: 'Bouw de Vlaamse zin:',
-              vlaamsTarget: 'Ik heb vandaag veel goesting om Nederlands te oefenen.',
+              vlaamsTarget:
+                  'Ik heb vandaag veel goesting om Nederlands te oefenen.',
               clearDutch: 'Ik heb vandaag veel zin om Nederlands te oefenen.',
               englishMeaning: 'Today I feel very motivated to practice Dutch.',
-              wordBank: ['vandaag', 'Ik heb', 'om Nederlands', 'veel goesting', 'te oefenen.'],
-              correctWordOrder: ['Ik heb', 'vandaag', 'veel goesting', 'om Nederlands', 'te oefenen.'],
+              wordBank: [
+                'vandaag',
+                'Ik heb',
+                'om Nederlands',
+                'veel goesting',
+                'te oefenen.',
+              ],
+              correctWordOrder: [
+                'Ik heb',
+                'vandaag',
+                'veel goesting',
+                'om Nederlands',
+                'te oefenen.',
+              ],
             ),
           ],
         ),
@@ -149,7 +180,8 @@ class DuolingoCurriculum {
               promptTitle: 'Zeg hardop dat ge het niet goed verstaat:',
               vlaamsTarget: 'Sorry, ik spreek een beetje Nederlands. Kunde wa trager spreken?',
               clearDutch: 'Sorry, ik spreek een beetje Nederlands. Kunt u wat langzamer spreken?',
-              englishMeaning: 'Sorry, I speak a little Dutch. Can you speak a bit slower?',
+              englishMeaning:
+                  'Sorry, I speak a little Dutch. Can you speak a bit slower?',
               phoneticHint: 'SOH-ree, ik sprayk uhn BAYT-yuh NAY-dur-lahnts.',
             ),
           ],
@@ -186,9 +218,12 @@ class DuolingoCurriculum {
               id: 'u2_l1_e2',
               type: ExerciseType.listenPick,
               promptTitle: 'Wat bestelt de klant aan het kraam?',
-              vlaamsTarget: 'Doe mij maar ne kilo patatten en nen halven kilo ajuin.',
-              clearDutch: 'Geef mij maar een kilo aardappelen en een halve kilo uien.',
-              englishMeaning: 'Give me a kilo of potatoes and half a kilo of onions.',
+              vlaamsTarget:
+                  'Doe mij maar ne kilo patatten en nen halven kilo ajuin.',
+              clearDutch:
+                  'Geef mij maar een kilo aardappelen en een halve kilo uien.',
+              englishMeaning:
+                  'Give me a kilo of potatoes and half a kilo of onions.',
               options: [
                 'A kilo of potatoes and half a kilo of onions.',
                 'Four bread rolls and a dark loaf.',
@@ -204,7 +239,12 @@ class DuolingoCurriculum {
               clearDutch: 'Mag ik een bakje aardbeien van hier?',
               englishMeaning: 'May I have a punnet of strawberries from here?',
               wordBank: ['aardbeien', 'Mag ik', 'van hier?', 'een bakje'],
-              correctWordOrder: ['Mag ik', 'een bakje', 'aardbeien', 'van hier?'],
+              correctWordOrder: [
+                'Mag ik',
+                'een bakje',
+                'aardbeien',
+                'van hier?',
+              ],
             ),
           ],
         ),
@@ -236,7 +276,8 @@ class DuolingoCurriculum {
               promptTitle: 'Antwoord de marktkramer:',
               vlaamsTarget: 'Das goe azoe, merci! Hebde ook e zakje?',
               clearDutch: 'Dat is goed zo, dank u! Hebt u ook een tasje?',
-              englishMeaning: 'That is fine like this, thank you! Do you also have a bag?',
+              englishMeaning:
+                  'That is fine like this, thank you! Do you also have a bag?',
               phoneticHint: 'dahs KHOO ah-ZOO, mehr-SEE!',
             ),
           ],
@@ -252,9 +293,12 @@ class DuolingoCurriculum {
               id: 'u2_l3_e1',
               type: ExerciseType.listenPick,
               promptTitle: 'Hoeveel moet ge betalen?',
-              vlaamsTarget: 'Dat maakt samen zes euro twintig. Betaalde me Bancontact?',
-              clearDutch: 'Dat is samen zes euro twintig. Betaalt u met Bancontact?',
-              englishMeaning: 'Together that is 6.20 euros. Are you paying by Bancontact?',
+              vlaamsTarget:
+                  'Dat maakt samen zes euro twintig. Betaalde me Bancontact?',
+              clearDutch:
+                  'Dat is samen zes euro twintig. Betaalt u met Bancontact?',
+              englishMeaning:
+                  'Together that is 6.20 euros. Are you paying by Bancontact?',
               options: [
                 '6.20 euros, paying with debit card (Bancontact).',
                 '16.20 euros, cash only.',
@@ -265,7 +309,8 @@ class DuolingoCurriculum {
             LessonExercise(
               id: 'u2_l3_e2',
               type: ExerciseType.visualChoice,
-              promptTitle: 'Ge wilt met uw bankkaart betalen in België. Wat zegt ge?',
+              promptTitle:
+                  'Ge wilt met uw bankkaart betalen in België. Wat zegt ge?',
               vlaamsTarget: 'Kan ik met Bancontact betalen, alstublieft?',
               clearDutch: 'Kan ik met Bancontact betalen, alstublieft?',
               englishMeaning: 'Can I pay with Bancontact, please?',
@@ -299,10 +344,13 @@ class DuolingoCurriculum {
             LessonExercise(
               id: 'u3_l1_e1',
               type: ExerciseType.listenPick,
-              promptTitle: 'De bakkerin stelt een snelle vraag. Wat bedoelt ze?',
+              promptTitle:
+                  'De bakkerin stelt een snelle vraag. Wat bedoelt ze?',
               vlaamsTarget: 'Mag da wit brood gesneden zijn of heel laten?',
-              clearDutch: 'Moet dat witte brood gesneden worden, of heel blijven?',
-              englishMeaning: 'Should that white bread be sliced or left whole?',
+              clearDutch:
+                  'Moet dat witte brood gesneden worden, of heel blijven?',
+              englishMeaning:
+                  'Should that white bread be sliced or left whole?',
               options: [
                 'Do you want the loaf sliced or left whole?',
                 'Do you want four croissants instead?',
@@ -314,11 +362,22 @@ class DuolingoCurriculum {
               id: 'u3_l1_e2',
               type: ExerciseType.buildSentence,
               promptTitle: 'Bestel voor het ontbijt:',
-              vlaamsTarget: 'Vier witte pistolets en één bruin brood, gesneden graag.',
-              clearDutch: 'Vier witte broodjes en één bruin brood, gesneden graag.',
-              englishMeaning: 'Four white rolls and one brown loaf, sliced please.',
-              wordBank: ['en één bruin brood,', 'Vier witte pistolets', 'gesneden graag.'],
-              correctWordOrder: ['Vier witte pistolets', 'en één bruin brood,', 'gesneden graag.'],
+              vlaamsTarget:
+                  'Vier witte pistolets en één bruin brood, gesneden graag.',
+              clearDutch:
+                  'Vier witte broodjes en één bruin brood, gesneden graag.',
+              englishMeaning:
+                  'Four white rolls and one brown loaf, sliced please.',
+              wordBank: [
+                'en één bruin brood,',
+                'Vier witte pistolets',
+                'gesneden graag.',
+              ],
+              correctWordOrder: [
+                'Vier witte pistolets',
+                'en één bruin brood,',
+                'gesneden graag.',
+              ],
             ),
             LessonExercise(
               id: 'u3_l1_e3',
@@ -341,9 +400,11 @@ class DuolingoCurriculum {
               id: 'u3_l2_e1',
               type: ExerciseType.listenPick,
               promptTitle: 'Wat vraagt de kassierster aan het einde?',
-              vlaamsTarget: 'Wilt u uw kassaticket erbij en hebde een zakje mee?',
+              vlaamsTarget:
+                  'Wilt u uw kassaticket erbij en hebde een zakje mee?',
               clearDutch: 'Wilt u uw kassabon erbij en hebt u een tas mee?',
-              englishMeaning: 'Do you want your receipt and did you bring a bag?',
+              englishMeaning:
+                  'Do you want your receipt and did you bring a bag?',
               options: [
                 'Do you want the receipt and do you have a bag?',
                 'Do you have your residence card?',
@@ -359,7 +420,12 @@ class DuolingoCurriculum {
               clearDutch: 'Kassabon & Tasje',
               englishMeaning: 'Receipt & Bag',
               matchLeft: ['Kassaticket', 'Zakje', 'Pistolet', 'Koffiekoek'],
-              matchRight: ['Receipt', 'Shopping bag', 'Crispy roll', 'Sweet pastry'],
+              matchRight: [
+                'Receipt',
+                'Shopping bag',
+                'Crispy roll',
+                'Sweet pastry',
+              ],
             ),
           ],
         ),
@@ -369,7 +435,8 @@ class DuolingoCurriculum {
       id: 'u4_ziekenhuis',
       unitNumber: 4,
       title: 'Eenheid 4 • Dokter & Ziekenhuis',
-      description: 'Spoed, mutualiteit, klever, pijn uitleggen & doktersbriefje',
+      description:
+          'Spoed, mutualiteit, klever, pijn uitleggen & doktersbriefje',
       domain: ScenarioDomain.hospital,
       accentHex: 0xFF38BDF8,
       lessons: [
@@ -386,7 +453,8 @@ class DuolingoCurriculum {
               promptTitle: 'De verpleegkundige aan de balie vraagt u iets:',
               vlaamsTarget: 'Hebde uw identiteitskaart en ne klever van de mutualiteit bij?',
               clearDutch: 'Hebt u uw identiteitskaart en een sticker van het ziekenfonds bij u?',
-              englishMeaning: 'Do you have your ID card and health fund sticker with you?',
+              englishMeaning:
+                  'Do you have your ID card and health fund sticker with you?',
               options: [
                 'Do you have your ID card and mutualiteit sticker?',
                 'How many pills do you take daily?',
@@ -400,10 +468,21 @@ class DuolingoCurriculum {
               type: ExerciseType.buildSentence,
               promptTitle: 'Meld u aan op de spoed:',
               vlaamsTarget: 'Ik kom voor spoed. Hier is mijn identiteitskaart.',
-              clearDutch: 'Ik kom voor spoedgevallen. Hier is mijn identiteitskaart.',
+              clearDutch:
+                  'Ik kom voor spoedgevallen. Hier is mijn identiteitskaart.',
               englishMeaning: 'I am here for emergency. Here is my ID card.',
-              wordBank: ['Hier is', 'Ik kom', 'mijn identiteitskaart.', 'voor spoed.'],
-              correctWordOrder: ['Ik kom', 'voor spoed.', 'Hier is', 'mijn identiteitskaart.'],
+              wordBank: [
+                'Hier is',
+                'Ik kom',
+                'mijn identiteitskaart.',
+                'voor spoed.',
+              ],
+              correctWordOrder: [
+                'Ik kom',
+                'voor spoed.',
+                'Hier is',
+                'mijn identiteitskaart.',
+              ],
             ),
           ],
         ),
@@ -434,7 +513,8 @@ class DuolingoCurriculum {
               promptTitle: 'Oefen uw klacht bij de dokter:',
               vlaamsTarget: 'Ik heb sinds gisteren pijn in mijn buik en ik voel mij ambetant.',
               clearDutch: 'Ik heb sinds gisteren pijn in mijn buik en ik voel mij naar.',
-              englishMeaning: 'I have had stomach pain since yesterday and feel unwell.',
+              englishMeaning:
+                  'I have had stomach pain since yesterday and feel unwell.',
               tip: '"Ambetant" betekent ongemakkelijk / niet lekker.',
             ),
           ],
@@ -450,9 +530,11 @@ class DuolingoCurriculum {
               id: 'u4_l3_e1',
               type: ExerciseType.listenPick,
               promptTitle: 'Luister naar de geruststelling in de wachtzaal:',
-              vlaamsTarget: 'Ge moet nie bang zijn, de dokter roept u sebiet binnen.',
+              vlaamsTarget:
+                  'Ge moet nie bang zijn, de dokter roept u sebiet binnen.',
               clearDutch: 'U hoeft niet bang te zijn, de dokter roept u zo meteen binnen.',
-              englishMeaning: 'Do not worry, the doctor will call you in shortly.',
+              englishMeaning:
+                  'Do not worry, the doctor will call you in shortly.',
               options: [
                 'Do not worry, the doctor will call you in shortly.',
                 'The hospital is closing in five minutes.',
@@ -464,11 +546,22 @@ class DuolingoCurriculum {
               id: 'u4_l3_e2',
               type: ExerciseType.buildSentence,
               promptTitle: 'Vraag om een attest voor uw werkgever:',
-              vlaamsTarget: 'Kunde mij een doktersbriefje voor mijn werk geven?',
+              vlaamsTarget:
+                  'Kunde mij een doktersbriefje voor mijn werk geven?',
               clearDutch: 'Kunt u mij een ziektebriefje voor mijn werk geven?',
               englishMeaning: 'Can you give me a sick note for my work?',
-              wordBank: ['voor mijn werk', 'Kunde mij', 'geven?', 'een doktersbriefje'],
-              correctWordOrder: ['Kunde mij', 'een doktersbriefje', 'voor mijn werk', 'geven?'],
+              wordBank: [
+                'voor mijn werk',
+                'Kunde mij',
+                'geven?',
+                'een doktersbriefje',
+              ],
+              correctWordOrder: [
+                'Kunde mij',
+                'een doktersbriefje',
+                'voor mijn werk',
+                'geven?',
+              ],
             ),
           ],
         ),
@@ -510,8 +603,18 @@ class DuolingoCurriculum {
               vlaamsTarget: 'Voorschrift & Frigo',
               clearDutch: 'Recept & Koelkast',
               englishMeaning: 'Prescription & Fridge',
-              matchLeft: ['Voorschrift', 'Frigo', 'Pilleke', 'Apotheek van wacht'],
-              matchRight: ['Prescription', 'Refrigerator', 'Small pill', 'On-duty pharmacy'],
+              matchLeft: [
+                'Voorschrift',
+                'Frigo',
+                'Pilleke',
+                'Apotheek van wacht',
+              ],
+              matchRight: [
+                'Prescription',
+                'Refrigerator',
+                'Small pill',
+                'On-duty pharmacy',
+              ],
             ),
           ],
         ),
@@ -550,8 +653,10 @@ class DuolingoCurriculum {
               id: 'u6_l1_e2',
               type: ExerciseType.speakRepeat,
               promptTitle: 'Spreek aan het loket:',
-              vlaamsTarget: 'Goeiedag, ik heb een afspraak om mij in te schrijven.',
-              clearDutch: 'Goedendag, ik heb een afspraak om mij in te schrijven.',
+              vlaamsTarget:
+                  'Goeiedag, ik heb een afspraak om mij in te schrijven.',
+              clearDutch:
+                  'Goedendag, ik heb een afspraak om mij in te schrijven.',
               englishMeaning: 'Good day, I have an appointment to register.',
             ),
           ],
@@ -585,7 +690,8 @@ class DuolingoCurriculum {
       id: 'u7_tussentaal',
       unitNumber: 7,
       title: 'Eenheid 7 • Kraak de Tussentaal',
-      description: 'Versta snelle spreektaal: wa doedegij, hebde, das, nie, sebiet',
+      description:
+          'Versta snelle spreektaal: wa doedegij, hebde, das, nie, sebiet',
       domain: ScenarioDomain.daily,
       accentHex: 0xFF34D399,
       lessons: [
@@ -610,8 +716,10 @@ class DuolingoCurriculum {
               id: 'u7_l1_e2',
               type: ExerciseType.listenPick,
               promptTitle: 'Versta de snelle zin in volle Tussentaal:',
-              vlaamsTarget: 'Awel, wa doedegij sebiet? Hebde tijd voor een babbelke?',
-              clearDutch: 'Nou, wat doe jij zo meteen? Heb jij tijd voor een praatje?',
+              vlaamsTarget:
+                  'Awel, wa doedegij sebiet? Hebde tijd voor een babbelke?',
+              clearDutch:
+                  'Nou, wat doe jij zo meteen? Heb jij tijd voor een praatje?',
               englishMeaning: 'Well, what are you doing shortly? Do you have time for a chat?',
               options: [
                 'What are you doing shortly? Time for a chat?',
@@ -633,9 +741,12 @@ class DuolingoCurriculum {
               id: 'u7_l2_e1',
               type: ExerciseType.listenPick,
               promptTitle: 'Wat zegt uw collega?',
-              vlaamsTarget: "'t Is nie erg zenne, 'k heb da zelf al ne keer gedaan.",
-              clearDutch: 'Het is niet erg hoor, ik heb dat zelf al eens gedaan.',
-              englishMeaning: 'It is fine really, I have already done that myself once.',
+              vlaamsTarget:
+                  "'t Is nie erg zenne, 'k heb da zelf al ne keer gedaan.",
+              clearDutch:
+                  'Het is niet erg hoor, ik heb dat zelf al eens gedaan.',
+              englishMeaning:
+                  'It is fine really, I have already done that myself once.',
               options: [
                 'No worries at all, I have done that myself before.',
                 'I am very angry because it is late.',
@@ -659,7 +770,8 @@ class DuolingoCurriculum {
       id: 'u8_verhalen',
       unitNumber: 8,
       title: 'Eenheid 8 • Vlaamse Verhalen & Gesprekken',
-      description: 'Lange luisterfragmenten, buren, weer & vloeiend converseren',
+      description:
+          'Lange luisterfragmenten, buren, weer & vloeiend converseren',
       domain: ScenarioDomain.daily,
       accentHex: 0xFFFB7185,
       lessons: [
@@ -674,12 +786,9 @@ class DuolingoCurriculum {
               id: 'u8_l1_e1',
               type: ExerciseType.listenPick,
               promptTitle: 'Luister naar het korte verhaal van Sofie in Gent:',
-              vlaamsTarget:
-                  'Op zaterdagmorgen ga ekik altijd eerst naar de warme bakker voor vier pistolets, en daarna koop ik verse patatten op de markt.',
-              clearDutch:
-                  'Op zaterdagochtend ga ik altijd eerst naar de bakker voor vier broodjes, en daarna koop ik verse aardappelen op de markt.',
-              englishMeaning:
-                  'On Saturday morning I always go to the bakery first for four bread rolls, and afterwards I buy fresh potatoes at the market.',
+              vlaamsTarget: 'Op zaterdagmorgen ga ekik altijd eerst naar de warme bakker voor vier pistolets, en daarna koop ik verse patatten op de markt.',
+              clearDutch: 'Op zaterdagochtend ga ik altijd eerst naar de bakker voor vier broodjes, en daarna koop ik verse aardappelen op de markt.',
+              englishMeaning: 'On Saturday morning I always go to the bakery first for four bread rolls, and afterwards I buy fresh potatoes at the market.',
               options: [
                 'First bakery for rolls, then fresh potatoes at the market.',
                 'First hospital for a sticker, then the train to Brussels.',
@@ -691,9 +800,12 @@ class DuolingoCurriculum {
               id: 'u8_l1_e2',
               type: ExerciseType.speakRepeat,
               promptTitle: 'Vertel zelf over uw dag in Vlaanderen:',
-              vlaamsTarget: 'Vandaag ga ik naar de markt en ik oefen Vlaams met AURA.',
-              clearDutch: 'Vandaag ga ik naar de markt en ik oefen Vlaams met AURA.',
-              englishMeaning: 'Today I go to the market and practice Flemish with AURA.',
+              vlaamsTarget:
+                  'Vandaag ga ik naar de markt en ik oefen Vlaams met AURA.',
+              clearDutch:
+                  'Vandaag ga ik naar de markt en ik oefen Vlaams met AURA.',
+              englishMeaning:
+                  'Today I go to the market and practice Flemish with AURA.',
             ),
           ],
         ),

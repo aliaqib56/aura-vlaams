@@ -123,7 +123,8 @@ class ScenariosData {
             english: 'Give me a kilo of potatoes and half a kilo of onions.',
             phoneticHint: 'doh MAY maar nuh KEE-loh pah-TAH-tuhn',
             intentKey: 'order_veg',
-            naturalUpgradeNote: 'Top! "Ne kilo patatten" sounds 100% native in Flanders.',
+            naturalUpgradeNote:
+                'Top! "Ne kilo patatten" sounds 100% native in Flanders.',
           ),
           ReplyOption(
             labelVlaams: 'Hoeveel kost een bakje aardbeien?',
@@ -200,7 +201,8 @@ class ScenariosData {
           ReplyOption(
             labelVlaams: 'Das goe azoe, merci! Hebde ook e zakje?',
             clearDutch: 'Dat is goed zo, dank u! Hebt u ook een tasje?',
-            english: 'That is fine like that, thank you! Do you also have a bag?',
+            english:
+                'That is fine like that, thank you! Do you also have a bag?',
             phoneticHint: 'dahs khoo ah-ZOO, mehr-SEE',
             intentKey: 'accept_weight',
             naturalUpgradeNote: 'Perfect! Using "zakje" instead of "tasje" prevents confusion in Belgium.',
@@ -214,10 +216,7 @@ class ScenariosData {
             naturalUpgradeNote: 'Super natural Flemish!',
           ),
         ],
-        nextTurnByIntent: {
-          'accept_weight': 'm3_pay',
-          'pay_now': 'm3_pay',
-        },
+        nextTurnByIntent: {'accept_weight': 'm3_pay', 'pay_now': 'm3_pay'},
       ),
       'm3_pay': ScenarioTurn(
         id: 'm3_pay',
@@ -230,11 +229,14 @@ class ScenariosData {
         suggestedReplies: [
           ReplyOption(
             labelVlaams: 'Me Bancontact alstublieft. Merci en goeie weekend!',
-            clearDutch: 'Met Bancontact alstublieft. Dank u en prettig weekend!',
-            english: 'With Bancontact please. Thank you and have a good weekend!',
+            clearDutch:
+                'Met Bancontact alstublieft. Dank u en prettig weekend!',
+            english:
+                'With Bancontact please. Thank you and have a good weekend!',
             phoneticHint: 'meh BAHN-kohn-tahkt, ahls-too-BLEEFT',
             intentKey: 'finish',
-            naturalUpgradeNote: 'In Flanders people warmly say "Merci, tot volgende week!"',
+            naturalUpgradeNote:
+                'In Flanders people warmly say "Merci, tot volgende week!"',
           ),
         ],
         nextTurnByIntent: {'finish': 'm4_done'},
@@ -275,7 +277,8 @@ class ScenariosData {
         labelStandard: 'Receptie',
         english: 'Check-in Desk',
         iconCode: 'desk',
-        quickPhraseVlaams: 'Goeiedag, ik heb een afspraak of ik moet naar spoed.',
+        quickPhraseVlaams:
+            'Goeiedag, ik heb een afspraak of ik moet naar spoed.',
         quickPhraseEnglish: 'Good day, I have an appointment or I need the ER.',
         tussentaalSample: 'Hebde uw identiteitskaart en klevers bij?',
         normX: 0.22,
@@ -300,7 +303,8 @@ class ScenariosData {
         english: 'Headache / Fever',
         iconCode: 'head',
         quickPhraseVlaams: 'Ik heb felle hoofdpijn en koorts sinds gisteren.',
-        quickPhraseEnglish: 'I have a strong headache and fever since yesterday.',
+        quickPhraseEnglish:
+            'I have a strong headache and fever since yesterday.',
         tussentaalSample: 'Hoeveel graden koorts hebde gemeten?',
         normX: 0.50,
         normY: 0.42,
@@ -323,7 +327,8 @@ class ScenariosData {
         labelStandard: 'Buikpijn / Misselijk',
         english: 'Stomach / Nausea',
         iconCode: 'stomach',
-        quickPhraseVlaams: '\'k Heb last van mijne buik en ik voel mij ambetant.',
+        quickPhraseVlaams:
+            '\'k Heb last van mijne buik en ik voel mij ambetant.',
         quickPhraseEnglish: 'My stomach bothers me and I feel unwell/queasy.',
         tussentaalSample: 'Waar in de buik doet het juist pijn?',
         normX: 0.50,
@@ -353,7 +358,8 @@ class ScenariosData {
         audioTip: 'Key Belgian words: "spoed" (ER), "hebde ... bij" (do you have ... with you).',
         suggestedReplies: [
           ReplyOption(
-            labelVlaams: 'Ik kom voor spoed. Hier is mijn identiteitskaart en klever.',
+            labelVlaams:
+                'Ik kom voor spoed. Hier is mijn identiteitskaart en klever.',
             clearDutch: 'Ik kom voor spoedgevallen. Hier is mijn identiteitskaart en klever.',
             english: 'I am here for emergency. Here is my ID card and sticker.',
             phoneticHint: 'ik kom vohr SPOOT. meer-SEE',
@@ -386,15 +392,18 @@ class ScenariosData {
           ReplyOption(
             labelVlaams: '\'k Heb sinds gisteren hevige buikpijn en koorts.',
             clearDutch: 'Ik heb sinds gisteren hevige buikpijn en koorts.',
-            english: 'I have had strong stomach pain and fever since yesterday.',
+            english:
+                'I have had strong stomach pain and fever since yesterday.',
             phoneticHint: 'kheb sinds KHIS-tuh-ruhn BOWK-payn en KOHRTS',
             intentKey: 'describe_stomach',
             naturalUpgradeNote: 'Clear time + symptom! Doctors love knowing "sinds wanneer" (since when).',
           ),
           ReplyOption(
             labelVlaams: 'Ik voel mij heel ambetant en ik heb pijn in mijn keel en borst.',
-            clearDutch: 'Ik voel mij heel naar en ik heb pijn in mijn keel en borst.',
-            english: 'I feel very unwell and I have pain in my throat and chest.',
+            clearDutch:
+                'Ik voel mij heel naar en ik heb pijn in mijn keel en borst.',
+            english:
+                'I feel very unwell and I have pain in my throat and chest.',
             phoneticHint: 'ik vool may ahm-buh-TAHNT',
             intentKey: 'describe_chest',
             naturalUpgradeNote: '"Ik voel mij ambetant" is a classic Flemish way to express discomfort/unease.',
@@ -417,7 +426,8 @@ class ScenariosData {
           ReplyOption(
             labelVlaams: 'Merci dokter! Kunde mij ook een doktersbriefje voor mijn werk geven?',
             clearDutch: 'Dank u dokter! Kunt u mij ook een ziektebriefje voor mijn werk geven?',
-            english: 'Thank you doctor! Can you also give me a sick note for work?',
+            english:
+                'Thank you doctor! Can you also give me a sick note for work?',
             phoneticHint: 'KUHN-duh may ohk uhn DOK-turs-breef-yuh KHAY-vuhn',
             intentKey: 'ask_note',
             naturalUpgradeNote: 'Crucial! In Belgium always ask for "een doktersbriefje" for work/school.',
@@ -474,7 +484,8 @@ class ScenariosData {
         english: 'Pain & Fever Meds',
         iconCode: 'pill',
         quickPhraseVlaams: 'Ik zoek iets tegen hoofdpijn en koorts.',
-        quickPhraseEnglish: 'I am looking for something for headache and fever.',
+        quickPhraseEnglish:
+            'I am looking for something for headache and fever.',
         tussentaalSample: 'Neemt er maximum drie per dag, na het eten.',
         normX: 0.55,
         normY: 0.35,
@@ -535,7 +546,8 @@ class ScenariosData {
         audioTip: '"Pilleke" = small pill; "frigo" = fridge.',
         suggestedReplies: [
           ReplyOption(
-            labelVlaams: 'Begrepen! Mag ik dit ook gebruiken als ik werk of rij?',
+            labelVlaams:
+                'Begrepen! Mag ik dit ook gebruiken als ik werk of rij?',
             clearDutch: 'Begrepen! Mag ik hiermee autorijden of werken?',
             english: 'Understood! May I use this while driving or working?',
             phoneticHint: 'mahkh ik dit ohk khuh-BROW-kuhn',
@@ -618,7 +630,8 @@ class ScenariosData {
         speakerRole: 'Warme Bakkerij',
         tussentaalText: 'Goeiemorgen! Wie ist er aan de beurt? Zeg het maar, wa mag het zijn?',
         clearText: 'Goedemorgen! Wie is er aan de beurt? Zegt u het maar, wat wilt u bestellen?',
-        englishText: 'Good morning! Whose turn is it? Go ahead, what would you like?',
+        englishText:
+            'Good morning! Whose turn is it? Go ahead, what would you like?',
         audioTip: '"Wie ist er aan de beurt?" = "Who is next in line?"',
         suggestedReplies: [
           ReplyOption(
@@ -639,7 +652,8 @@ class ScenariosData {
         tussentaalText: 'Mag da bruin brood gesneden zijn? En moet er nog iets anders bij, misschien wa koffiekoeken?',
         clearText: 'Moet dat bruine brood gesneden worden? En wilt u er nog iets anders bij, misschien wat zoete broodjes?',
         englishText: 'Should that brown loaf be sliced? And anything else, perhaps some pastries?',
-        audioTip: 'Listen for "gesneden" (sliced) and "koffiekoeken" (pastries).',
+        audioTip:
+            'Listen for "gesneden" (sliced) and "koffiekoeken" (pastries).',
         suggestedReplies: [
           ReplyOption(
             labelVlaams: 'Ja, graag gesneden! Voor de rest niets, merci.',
@@ -713,7 +727,8 @@ class ScenariosData {
         speakerRole: 'Dienst Bevolking (Gemeente)',
         tussentaalText: 'Goeiedag, hebt u een afspraak gemaakt? Waarmee kan ik u vandaag helpen?',
         clearText: 'Goedendag, hebt u een afspraak gemaakt? Waarmee kan ik u vandaag helpen?',
-        englishText: 'Good day, did you make an appointment? How can I help you today?',
+        englishText:
+            'Good day, did you make an appointment? How can I help you today?',
         audioTip: 'Town hall staff speak cleaner Belgian Standard Dutch, though they still use "binnen" and "afhalen".',
         suggestedReplies: [
           ReplyOption(
@@ -737,8 +752,10 @@ class ScenariosData {
         audioTip: 'Key Belgian civic term: "wijkagent" (community police check for Belgian registration) & "afhalen" (pick up).',
         suggestedReplies: [
           ReplyOption(
-            labelVlaams: 'Dank u! Moet ik voor het afhalen opnieuw een afspraak maken?',
-            clearDutch: 'Dank u! Moet ik voor het ophalen weer een afspraak maken?',
+            labelVlaams:
+                'Dank u! Moet ik voor het afhalen opnieuw een afspraak maken?',
+            clearDutch:
+                'Dank u! Moet ik voor het ophalen weer een afspraak maken?',
             english: 'Thank you! Do I need to book another appointment to pick it up?',
             phoneticHint: 'moot ik op-NYOO uhn AHF-spraahk MAA-kuhn',
             intentKey: 'ask_next',
@@ -784,7 +801,8 @@ class ScenariosData {
         iconCode: 'train',
         quickPhraseVlaams: 'Van welk spoor vertrekt den trein naar Gent?',
         quickPhraseEnglish: 'From which track does the train to Ghent depart?',
-        tussentaalSample: 'Spoorwijziging: den trein rijdt vandaag op spoor zes.',
+        tussentaalSample:
+            'Spoorwijziging: den trein rijdt vandaag op spoor zes.',
         normX: 0.30,
         normY: 0.45,
       ),
@@ -817,7 +835,8 @@ class ScenariosData {
             english: 'Thank you! Do I need to transfer at Brussels North for the hospital?',
             phoneticHint: 'moot eh-KIK ... OH-vur-stah-puhn',
             intentKey: 'ask_transfer',
-            naturalUpgradeNote: '"Overstappen" is essential for Belgian trains and buses.',
+            naturalUpgradeNote:
+                '"Overstappen" is essential for Belgian trains and buses.',
           ),
         ],
         nextTurnByIntent: {'ask_transfer': 't2_done'},

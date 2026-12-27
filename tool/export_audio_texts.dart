@@ -99,5 +99,7 @@ void main() {
 
   final outFile = File('tool/audio_texts.json');
   outFile.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(items));
-  stdout.writeln('Exported ${items.length} unique nl-BE phrases to tool/audio_texts.json');
+  stdout.writeln(
+    'Exported ${items.length} unique nl-BE phrases to tool/audio_texts.json',
+  );
 }

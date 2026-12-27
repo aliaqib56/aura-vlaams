@@ -37,16 +37,28 @@ class _SituationsHubScreenState extends State<SituationsHubScreen> {
               segments: const [
                 ButtonSegment(
                   value: 0,
-                  label: Text(
-                    '6 Praktijksituaties',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '6 Praktijksituaties',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
                 ButtonSegment(
                   value: 1,
-                  label: Text(
-                    'Quiz & Woordenboek',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'Quiz & Woordenboek',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
               ],

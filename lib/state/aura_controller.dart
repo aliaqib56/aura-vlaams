@@ -29,14 +29,15 @@ class AuraController extends ChangeNotifier {
     TussentaalDecoder? decoder,
     FsrsEngine? fsrs,
     ScaffoldingEngine? scaffolding,
-  })  : _audio = audioBridge ?? VlaamsAudioBridge(),
-        _gemini = geminiService ?? GeminiTutorService(),
-        _offline = offlineAgent ?? OfflineVlaamsAgent(),
-        _decoder = decoder ?? TussentaalDecoder(),
-        _fsrs = fsrs ?? FsrsEngine(),
-        _scaffolding = scaffolding ?? ScaffoldingEngine() {
+  }) : _audio = audioBridge ?? VlaamsAudioBridge(),
+       _gemini = geminiService ?? GeminiTutorService(),
+       _offline = offlineAgent ?? OfflineVlaamsAgent(),
+       _decoder = decoder ?? TussentaalDecoder(),
+       _fsrs = fsrs ?? FsrsEngine(),
+       _scaffolding = scaffolding ?? ScaffoldingEngine() {
     _sherpa = sherpaEngine ?? SherpaSpeechEngine(_audio);
-    _onlineAi = onlineAi ??
+    _onlineAi =
+        onlineAi ??
         OnlineVlaamsAiService(
           decoder: _decoder,
           offlineAgent: _offline,
@@ -66,7 +67,8 @@ class AuraController extends ChangeNotifier {
   LiveConnectionState liveConnectionState = LiveConnectionState.disconnected;
 
   bool isInitialized = false;
-  bool darkMode = false; // Crisp high-contrast daylight mode by default for 70+ readability
+  bool darkMode =
+      false; // Crisp high-contrast daylight mode by default for 70+ readability
   bool liveFullDuplexMode = false;
   bool continuousVoiceMode = true; // Siri / Gemini Live auto-listen loop
   bool isListening = false;
@@ -86,7 +88,8 @@ class AuraController extends ChangeNotifier {
   String voiceErrorBanner = '';
   String activeContext = 'vrij';
   String geminiApiKey = '';
-  String lastScaffoldingNote = 'Druk op de microfoon en spreek rustig Nederlands.';
+  String lastScaffoldingNote =
+      'Druk op de microfoon en spreek rustig Nederlands.';
 
   String activeTtsMessageId = '';
   int highlightStart = -1;
@@ -143,15 +146,11 @@ class AuraController extends ChangeNotifier {
           sourceTag: 'aura-init',
           decoded: _decoder.decode(
             welcome,
-            knownClearDutch:
-                'Goedendag! Ik ben AURA, uw Vlaamse spraakcoach. Waarover wilt u vandaag praten: de markt, het ziekenhuis of gewoon vrij oefenen?',
-            knownEnglish:
-                'Good day! I am AURA, your Flemish voice coach. What would you like to chat about today: the market, the hospital, or free practice?',
+            knownClearDutch: 'Goedendag! Ik ben AURA, uw Vlaamse spraakcoach. Waarover wilt u vandaag praten: de markt, het ziekenhuis of gewoon vrij oefenen?',
+            knownEnglish: 'Good day! I am AURA, your Flemish voice coach. What would you like to chat about today: the market, the hospital, or free practice?',
           ),
-          englishHint:
-              'Good day! I am AURA, your Flemish voice coach. Tap the big microphone to speak Dutch.',
-          coachingTip:
-              'Spreek rechtstreeks zoals met Siri of Gemini — geen API-sleutel nodig!',
+          englishHint: 'Good day! I am AURA, your Flemish voice coach. Tap the big microphone to speak Dutch.',
+          coachingTip: 'Spreek rechtstreeks zoals met Siri of Gemini — geen API-sleutel nodig!',
         ),
       );
     }
@@ -219,7 +218,8 @@ class AuraController extends ChangeNotifier {
           if (spoken.isNotEmpty) {
             sendUserMessage(spoken, enableFollowUpListen: true);
           } else if (_sherpa.hasOfflineWhisper) {
-            voiceErrorBanner = 'Geen spraak gehoord — probeer nog eens of typ hieronder.';
+            voiceErrorBanner =
+                'Geen spraak gehoord — probeer nog eens of typ hieronder.';
             notifyListeners();
           }
         case 'stt_error':
@@ -270,7 +270,9 @@ class AuraController extends ChangeNotifier {
       notifyListeners();
     });
 
-    _liveTxSub = _gemini.liveTranscriptStream.listen(_appendLiveTranscriptDelta);
+    _liveTxSub = _gemini.liveTranscriptStream.listen(
+      _appendLiveTranscriptDelta,
+    );
 
     _liveStateSub = _gemini.liveStateStream.listen((st) {
       liveConnectionState = st;
@@ -297,13 +299,20 @@ class AuraController extends ChangeNotifier {
     _sttRetriedNl = false;
 
     // Seamless fallback to On-Device Whisper Dutch Recognition!
-    if (_sherpa.hasOfflineWhisper && (code == 12 || code == 13 || code == 2 || code == 1 || code == 5 || code == -2)) {
+    if (_sherpa.hasOfflineWhisper &&
+        (code == 12 ||
+            code == 13 ||
+            code == 2 ||
+            code == 1 ||
+            code == 5 ||
+            code == -2)) {
       await _startWhisperCapture();
       return;
     }
 
     if (code != 7 && code != 6) {
-      voiceErrorBanner = 'Microfoon kon niet starten. Typ gerust uw vraag of probeer opnieuw.';
+      voiceErrorBanner =
+          'Microfoon kon niet starten. Typ gerust uw vraag of probeer opnieuw.';
     }
     notifyListeners();
   }
@@ -353,7 +362,8 @@ class AuraController extends ChangeNotifier {
   }
 
   OrbVisualState get orbState {
-    if (liveFullDuplexMode && liveConnectionState == LiveConnectionState.connected) {
+    if (liveFullDuplexMode &&
+        liveConnectionState == LiveConnectionState.connected) {
       return OrbVisualState.liveFullDuplex;
     }
     if (isThinking) return OrbVisualState.thinking;
@@ -363,12 +373,14 @@ class AuraController extends ChangeNotifier {
   }
 
   String get orbCaption {
-    if (liveFullDuplexMode && liveConnectionState == LiveConnectionState.connected) {
+    if (liveFullDuplexMode &&
+        liveConnectionState == LiveConnectionState.connected) {
       return 'Live Gemini Stem actief • Spreek vrij';
     }
     if (isThinking) return 'AURA zoekt een duidelijk Vlaams antwoord...';
     if (isSpeaking) return 'AURA spreekt • Tik om te onderbreken';
-    if (isWhisperCapture) return 'Ik luister (Whisper NL) • Tik als ge klaar zijt';
+    if (isWhisperCapture)
+      return 'Ik luister (Whisper NL) • Tik als ge klaar zijt';
     if (isListening) return 'Ik luister... Spreek Nederlands!';
     return 'Tik op de microfoon om te praten met AURA';
   }
@@ -461,7 +473,8 @@ class AuraController extends ChangeNotifier {
     final text = rawText.trim();
     if (text.isEmpty) return;
 
-    if (liveFullDuplexMode && liveConnectionState == LiveConnectionState.connected) {
+    if (liveFullDuplexMode &&
+        liveConnectionState == LiveConnectionState.connected) {
       messages.add(
         ChatTurn(
           id: 'u_${DateTime.now().millisecondsSinceEpoch}',
@@ -703,9 +716,14 @@ class AuraController extends ChangeNotifier {
 
   double domainMastery(ScenarioDomain domain) {
     final cards = VlaamsCorpus.listeningDeck.where((c) => c.domain == domain);
-    final fsrsPct = _fsrs.domainMasteryPercent(cards, fsrsStates, DateTime.now().toUtc());
-    final matchingScenarios =
-        ScenariosData.all.where((s) => s.domain == domain && completedScenarios.contains(s.id));
+    final fsrsPct = _fsrs.domainMasteryPercent(
+      cards,
+      fsrsStates,
+      DateTime.now().toUtc(),
+    );
+    final matchingScenarios = ScenariosData.all.where(
+      (s) => s.domain == domain && completedScenarios.contains(s.id),
+    );
     final bonus = matchingScenarios.isNotEmpty ? 28.0 : 0.0;
     return (fsrsPct + bonus).clamp(0.0, 100.0);
   }
@@ -779,7 +797,9 @@ class AuraController extends ChangeNotifier {
       final rawFsrs = map['fsrsStates'] as Map<String, dynamic>? ?? const {};
       fsrsStates = {
         for (final entry in rawFsrs.entries)
-          entry.key: FsrsCardState.fromJson(entry.value as Map<String, dynamic>),
+          entry.key: FsrsCardState.fromJson(
+            entry.value as Map<String, dynamic>,
+          ),
       };
     } catch (_) {}
   }
@@ -801,7 +821,8 @@ class AuraController extends ChangeNotifier {
         'completedLessons': completedLessons.toList(),
         'completedScenarios': completedScenarios.toList(),
         'fsrsStates': {
-          for (final entry in fsrsStates.entries) entry.key: entry.value.toJson(),
+          for (final entry in fsrsStates.entries)
+            entry.key: entry.value.toJson(),
         },
       };
       await prefs.setString(_prefsKeyState, jsonEncode(payload));

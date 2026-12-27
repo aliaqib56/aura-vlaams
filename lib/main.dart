@@ -79,10 +79,7 @@ class _AuraVlaamsAppState extends State<AuraVlaamsApp> {
                   Icon(Icons.waves_rounded, color: AuraColors.auraTealDeep),
                   SizedBox(width: 8),
                   Flexible(
-                    child: Text(
-                      'AURA Vlaams',
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: Text('AURA Vlaams', overflow: TextOverflow.ellipsis),
                   ),
                 ],
               ),

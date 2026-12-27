@@ -59,7 +59,10 @@ void main() {
     });
 
     test('Vandergrift scaffolding adapts speed & X-Ray visibility', () {
-      final engine = ScaffoldingEngine(initialRate: 0.90, initialTussentaalLevel: 2);
+      final engine = ScaffoldingEngine(
+        initialRate: 0.90,
+        initialTussentaalLevel: 2,
+      );
       final rec = engine.recordOutcome(ListeningOutcome.requestedSlowOrXray);
       expect(rec.speechRate, lessThan(0.90));
       expect(rec.autoShowXray, isTrue);
@@ -77,7 +80,10 @@ void main() {
             expect(ex.vlaamsTarget, isNotEmpty);
             if (ex.type == ExerciseType.listenPick ||
                 ex.type == ExerciseType.visualChoice) {
-              expect(ex.correctIndex, inInclusiveRange(0, ex.options.length - 1));
+              expect(
+                ex.correctIndex,
+                inInclusiveRange(0, ex.options.length - 1),
+              );
             } else if (ex.type == ExerciseType.buildSentence) {
               for (final w in ex.correctWordOrder) {
                 expect(ex.wordBank, contains(w));
@@ -104,19 +110,22 @@ void main() {
       expect(VlaamsCorpus.listeningDeck.length, greaterThanOrEqualTo(10));
     });
 
-    test('IntentMatcher treats patatten == aardappelen and catches slow requests', () {
-      final scoreWithArticle = IntentMatcher.similarityScore(
-        'ik wil een kilo patatten',
-        'Geef mij een kilo aardappelen',
-      );
-      expect(scoreWithArticle, greaterThan(0.55));
+    test(
+      'IntentMatcher treats patatten == aardappelen and catches slow requests',
+      () {
+        final scoreWithArticle = IntentMatcher.similarityScore(
+          'ik wil een kilo patatten',
+          'Geef mij een kilo aardappelen',
+        );
+        expect(scoreWithArticle, greaterThan(0.55));
 
-      final match = IntentMatcher.matchBestReply(
-        'please speak slower',
-        ScenariosData.marketScenario.turns['m1']!.suggestedReplies,
-      );
-      expect(match?.intentKey, 'ask_repeat');
-    });
+        final match = IntentMatcher.matchBestReply(
+          'please speak slower',
+          ScenariosData.marketScenario.turns['m1']!.suggestedReplies,
+        );
+        expect(match?.intentKey, 'ask_repeat');
+      },
+    );
 
     test('OfflineVlaamsAgent answers Q&A and upgrades NL->BE terms', () async {
       final agent = OfflineVlaamsAgent();

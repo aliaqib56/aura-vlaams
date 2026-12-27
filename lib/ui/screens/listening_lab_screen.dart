@@ -44,15 +44,24 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
               segments: const [
                 ButtonSegment(
                   value: 0,
-                  label: Text('FSRS Quiz', style: TextStyle(fontSize: 12)),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('FSRS Quiz', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
                 ButtonSegment(
                   value: 1,
-                  label: Text('Tussentaal', style: TextStyle(fontSize: 12)),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('Tussentaal', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
                 ButtonSegment(
                   value: 2,
-                  label: Text('Vlaams ↔ NL', style: TextStyle(fontSize: 12)),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('Vlaams ↔ NL', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
               ],
               selected: {_subTab},
@@ -91,7 +100,9 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
           decoration: BoxDecoration(
             color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AuraColors.auraTeal.withValues(alpha: 0.35)),
+            border: Border.all(
+              color: AuraColors.auraTeal.withValues(alpha: 0.35),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,7 +110,10 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AuraColors.flandersGold.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(12),
@@ -155,9 +169,12 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                     label: const Text('Traag (0.72x)'),
                   ),
                   OutlinedButton.icon(
-                    onPressed: () => setState(() => _revealedText = !_revealedText),
+                    onPressed: () =>
+                        setState(() => _revealedText = !_revealedText),
                     icon: Icon(
-                      _revealedText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                      _revealedText
+                          ? Icons.visibility_off_rounded
+                          : Icons.visibility_rounded,
                     ),
                     label: Text(_revealedText ? 'Verberg tekst' : 'Toon X-Ray'),
                   ),
@@ -168,8 +185,12 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                 const SizedBox(height: 14),
                 XraySentenceStrip(
                   decoded: decoded,
-                  highlightStart: c.activeTtsMessageId == card.id ? c.highlightStart : -1,
-                  highlightEnd: c.activeTtsMessageId == card.id ? c.highlightEnd : -1,
+                  highlightStart: c.activeTtsMessageId == card.id
+                      ? c.highlightStart
+                      : -1,
+                  highlightEnd: c.activeTtsMessageId == card.id
+                      ? c.highlightEnd
+                      : -1,
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -316,7 +337,10 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
             margin: const EdgeInsets.only(bottom: 8),
             color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
             child: ListTile(
-              title: Text(entry.key, style: const TextStyle(fontWeight: FontWeight.w800)),
+              title: Text(
+                entry.key,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
               subtitle: Text(entry.value),
               trailing: IconButton(
                 icon: const Icon(Icons.volume_up_rounded),
@@ -366,7 +390,8 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                       ),
                       IconButton(
                         visualDensity: VisualDensity.compact,
-                        onPressed: () => c.speakText(rule.exampleVlaams, overrideRate: 0.80),
+                        onPressed: () =>
+                            c.speakText(rule.exampleVlaams, overrideRate: 0.80),
                         icon: const Icon(Icons.volume_up_rounded),
                       ),
                     ],
@@ -412,7 +437,8 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
             onChanged: (v) => setState(() => _searchQuery = v),
             decoration: const InputDecoration(
               prefixIcon: Icon(Icons.search_rounded),
-              hintText: 'Zoek Vlaams woord (bv. patatten, klever, voorschrift)...',
+              hintText:
+                  'Zoek Vlaams woord (bv. patatten, klever, voorschrift)...',
               border: OutlineInputBorder(),
               isDense: true,
             ),
@@ -455,7 +481,8 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
-                            onPressed: () => c.speakText(b.vlaams, overrideRate: 0.78),
+                            onPressed: () =>
+                                c.speakText(b.vlaams, overrideRate: 0.78),
                             icon: const Icon(Icons.volume_up_rounded),
                           ),
                         ],
@@ -530,11 +557,17 @@ class _OptionButton extends StatelessWidget {
               Expanded(
                 child: Text(
                   text,
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
                 ),
               ),
               if (revealed && isCorrect)
-                const Icon(Icons.check_circle_rounded, color: AuraColors.emeraldOk)
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: AuraColors.emeraldOk,
+                )
               else if (revealed && selected)
                 const Icon(Icons.cancel_rounded, color: AuraColors.softCoral),
             ],

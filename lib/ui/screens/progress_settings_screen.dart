@@ -70,19 +70,27 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
           decoration: BoxDecoration(
             color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AuraColors.auraTeal.withValues(alpha: 0.45)),
+            border: Border.all(
+              color: AuraColors.auraTeal.withValues(alpha: 0.45),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Row(
                 children: [
-                  Icon(Icons.text_fields_rounded, color: AuraColors.auraTealDeep),
+                  Icon(
+                    Icons.text_fields_rounded,
+                    color: AuraColors.auraTealDeep,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Tekstgrootte & Leesbaarheid (70+)',
-                      style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ],
@@ -120,10 +128,11 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
             color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: (c.hasBelgianNeuralVoice || c.hasBundledAudio
-                      ? AuraColors.emeraldOk
-                      : AuraColors.flandersGold)
-                  .withValues(alpha: 0.45),
+              color:
+                  (c.hasBelgianNeuralVoice || c.hasBundledAudio
+                          ? AuraColors.emeraldOk
+                          : AuraColors.flandersGold)
+                      .withValues(alpha: 0.45),
             ),
           ),
           child: Column(
@@ -145,7 +154,10 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                       c.hasBelgianNeuralVoice
                           ? 'Ingebouwde Vlaamse Stem Actief (nl-BE)'
                           : 'Audio-status: ${c.hasBundledAudio ? "Bundled Audio + TTS" : c.capabilities.activeLocale}',
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15.5,
+                      ),
                     ),
                   ),
                 ],
@@ -163,7 +175,9 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                   ),
                   Chip(
                     label: Text(
-                      c.hasBelgianNeuralVoice ? 'Piper nl-BE Neuraal' : 'Systeem TTS',
+                      c.hasBelgianNeuralVoice
+                          ? 'Piper nl-BE Neuraal'
+                          : 'Systeem TTS',
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
@@ -187,14 +201,16 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                 children: [
                   ChoiceChip(
                     label: const Text('Nathalie (Vrouw nl-BE)'),
-                    selected: c.voiceProfile == BelgianVoiceProfile.nathalieFemale,
+                    selected:
+                        c.voiceProfile == BelgianVoiceProfile.nathalieFemale,
                     onSelected: (_) =>
                         c.setVoiceProfile(BelgianVoiceProfile.nathalieFemale),
                   ),
                   ChoiceChip(
                     label: const Text('RDH (Man nl-BE)'),
                     selected: c.voiceProfile == BelgianVoiceProfile.rdhMale,
-                    onSelected: (_) => c.setVoiceProfile(BelgianVoiceProfile.rdhMale),
+                    onSelected: (_) =>
+                        c.setVoiceProfile(BelgianVoiceProfile.rdhMale),
                   ),
                 ],
               ),
@@ -334,7 +350,9 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Donker Thema (Midnight Aura)'),
-                subtitle: const Text('Standaard uit voor extra hoge leesbaarheid bij daglicht'),
+                subtitle: const Text(
+                  'Standaard uit voor extra hoge leesbaarheid bij daglicht',
+                ),
                 value: c.darkMode,
                 onChanged: (_) => c.toggleTheme(),
               ),
@@ -349,10 +367,15 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
           color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: AuraColors.auraViolet.withValues(alpha: 0.45)),
+            side: BorderSide(
+              color: AuraColors.auraViolet.withValues(alpha: 0.45),
+            ),
           ),
           child: ExpansionTile(
-            leading: const Icon(Icons.auto_awesome_rounded, color: AuraColors.auraViolet),
+            leading: const Icon(
+              Icons.auto_awesome_rounded,
+              color: AuraColors.auraViolet,
+            ),
             title: const Text(
               'Geavanceerd: Eigen Gemini Live API (Optioneel)',
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5),
@@ -374,8 +397,13 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                         labelText: 'Optionele Gemini API Key',
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
-                          icon: Icon(_obscureKey ? Icons.visibility : Icons.visibility_off),
-                          onPressed: () => setState(() => _obscureKey = !_obscureKey),
+                          icon: Icon(
+                            _obscureKey
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                          ),
+                          onPressed: () =>
+                              setState(() => _obscureKey = !_obscureKey),
                         ),
                       ),
                     ),

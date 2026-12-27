@@ -66,11 +66,7 @@ class FsrsEngine {
   }
 
   /// Advances memory state after the learner rates a listening card.
-  FsrsCardState review(
-    FsrsCardState card,
-    FsrsRating rating, {
-    DateTime? now,
-  }) {
+  FsrsCardState review(FsrsCardState card, FsrsRating rating, {DateTime? now}) {
     final timestamp = now ?? DateTime.now().toUtc();
     final grade = _gradeValue(rating);
 
@@ -91,8 +87,9 @@ class FsrsEngine {
     if (card.phase == FsrsCardPhase.newCard) {
       newStability = _initialStability(grade);
       newDifficulty = _initialDifficulty(grade);
-      nextPhase =
-          rating == FsrsRating.again ? FsrsCardPhase.learning : FsrsCardPhase.review;
+      nextPhase = rating == FsrsRating.again
+          ? FsrsCardPhase.learning
+          : FsrsCardPhase.review;
       if (rating == FsrsRating.again) lapses += 1;
     } else {
       final r = retrievability(elapsed, card.stability);
@@ -104,7 +101,12 @@ class FsrsEngine {
         newStability = _forgetStability(newDifficulty, card.stability, r);
       } else {
         nextPhase = FsrsCardPhase.review;
-        newStability = _recallStability(newDifficulty, card.stability, r, grade);
+        newStability = _recallStability(
+          newDifficulty,
+          card.stability,
+          r,
+          grade,
+        );
       }
     }
 
@@ -112,7 +114,9 @@ class FsrsEngine {
         ? 0.25 // Review again within 6 hours for broken acoustic chunks
         : nextIntervalDays(newStability);
 
-    final nextDue = timestamp.add(Duration(minutes: (scheduled * 1440).round()));
+    final nextDue = timestamp.add(
+      Duration(minutes: (scheduled * 1440).round()),
+    );
 
     return FsrsCardState(
       cardId: card.cardId,
@@ -210,7 +214,8 @@ class FsrsEngine {
   double _recallStability(double d, double s, double r, int grade) {
     final hardPenalty = grade == 2 ? _w[15] : 1.0;
     final easyBonus = grade == 4 ? _w[16] : 1.0;
-    final gain = 1.0 +
+    final gain =
+        1.0 +
         math.exp(_w[8]) *
             (11.0 - d) *
             math.pow(math.max(0.1, s), -_w[9]) *
@@ -221,7 +226,8 @@ class FsrsEngine {
   }
 
   double _forgetStability(double d, double s, double r) {
-    final next = _w[11] *
+    final next =
+        _w[11] *
         math.pow(d, -_w[12]) *
         (math.pow(math.max(0.1, s) + 1.0, _w[13]) - 1.0) *
         math.exp((1.0 - r) * _w[14]);

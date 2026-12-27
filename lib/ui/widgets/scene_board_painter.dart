@@ -58,10 +58,14 @@ class InteractiveSceneBoard extends StatelessWidget {
                   left: 12,
                   top: 10,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
-                      color: (isDark ? Colors.black : Colors.white)
-                          .withValues(alpha: 0.55),
+                      color: (isDark ? Colors.black : Colors.white).withValues(
+                        alpha: 0.55,
+                      ),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: accent.withValues(alpha: 0.45)),
                     ),
@@ -131,8 +135,8 @@ class _HotspotChip extends StatelessWidget {
             color: selected
                 ? accent
                 : (isDark
-                    ? const Color(0xFF172236).withValues(alpha: 0.92)
-                    : Colors.white.withValues(alpha: 0.94)),
+                      ? const Color(0xFF172236).withValues(alpha: 0.92)
+                      : Colors.white.withValues(alpha: 0.94)),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: selected ? Colors.white : accent.withValues(alpha: 0.65),
@@ -177,8 +181,8 @@ class _HotspotChip extends StatelessWidget {
                       color: selected
                           ? const Color(0xFF0B2220)
                           : (isDark
-                              ? const Color(0xFF94A3B8)
-                              : const Color(0xFF64748B)),
+                                ? const Color(0xFF94A3B8)
+                                : const Color(0xFF64748B)),
                     ),
                   ),
                 ],
@@ -268,7 +272,12 @@ class _SceneBackdropPainter extends CustomPainter {
         }
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromLTWH(18, size.height * 0.24, size.width - 36, size.height * 0.64),
+            Rect.fromLTWH(
+              18,
+              size.height * 0.24,
+              size.width - 36,
+              size.height * 0.64,
+            ),
             const Radius.circular(14),
           ),
           fillSoft,

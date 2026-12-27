@@ -15,9 +15,9 @@ class OnlineVlaamsAiService {
     TussentaalDecoder? decoder,
     OfflineVlaamsAgent? offlineAgent,
     GeminiTutorService? geminiService,
-  })  : _decoder = decoder ?? TussentaalDecoder(),
-        _offline = offlineAgent ?? OfflineVlaamsAgent(),
-        _gemini = geminiService ?? GeminiTutorService();
+  }) : _decoder = decoder ?? TussentaalDecoder(),
+       _offline = offlineAgent ?? OfflineVlaamsAgent(),
+       _gemini = geminiService ?? GeminiTutorService();
 
   final TussentaalDecoder _decoder;
   final OfflineVlaamsAgent _offline;
@@ -66,9 +66,11 @@ class OnlineVlaamsAiService {
     required String scenarioContext,
     required List<({bool isUser, String text})> recentHistory,
   }) async {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 10);
     try {
-      final sysPrompt = '''
+      final sysPrompt =
+          '''
 ${GeminiTutorService.buildFlemishSystemPrompt(tussentaalLevel: tussentaalLevel, scenarioContext: scenarioContext)}
 BELANGRIJK:
 - Geef een natuurlijk, warm en spreekbaar antwoord van 1 tot 3 korte zinnen in Belgisch Nederlands (Vlaams).
@@ -87,11 +89,9 @@ BELANGRIJK:
 
       final req = await client.postUrl(Uri.parse(_pollinationsUrl));
       req.headers.contentType = ContentType.json;
-      req.write(jsonEncode({
-        'model': 'openai',
-        'messages': msgList,
-        'jsonMode': false,
-      }));
+      req.write(
+        jsonEncode({'model': 'openai', 'messages': msgList, 'jsonMode': false}),
+      );
 
       final res = await req.close().timeout(const Duration(seconds: 14));
       final rawBody = (await utf8.decodeStream(res)).trim();
@@ -130,7 +130,8 @@ BELANGRIJK:
         vlaamsText: cleanText,
         clearDutch: cleanText,
         englishTranslation: '',
-        coachingTip: 'Tik op een woord om Vlaamse uitspraak en reducties te zien.',
+        coachingTip:
+            'Tik op een woord om Vlaamse uitspraak en reducties te zien.',
         decoded: _decoder.decode(cleanText),
         sourceTag: 'online-aura',
       );

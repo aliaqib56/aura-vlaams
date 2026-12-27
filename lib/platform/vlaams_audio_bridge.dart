@@ -14,14 +14,14 @@ class SpeechCapabilities {
   });
 
   factory SpeechCapabilities.fallback() => const SpeechCapabilities(
-        ttsReady: false,
-        hasBelgianVoice: false,
-        activeLocale: 'offline-preview',
-        sttAvailable: false,
-        aecAvailable: false,
-        hasMicPermission: false,
-        dutchVoices: [],
-      );
+    ttsReady: false,
+    hasBelgianVoice: false,
+    activeLocale: 'offline-preview',
+    sttAvailable: false,
+    aecAvailable: false,
+    hasMicPermission: false,
+    dutchVoices: [],
+  );
 
   factory SpeechCapabilities.fromMap(Map<Object?, Object?> map) {
     final rawVoices = map['dutchVoices'];
@@ -66,20 +66,20 @@ class ModelPathsInfo {
   });
 
   factory ModelPathsInfo.empty() => const ModelPathsInfo(
-        dir: '',
-        nathalieModel: '',
-        nathalieTokens: '',
-        rdhModel: '',
-        rdhTokens: '',
-        espeakDir: '',
-        whisperEncoder: '',
-        whisperDecoder: '',
-        whisperTokens: '',
-        hasNathalie: false,
-        hasRdh: false,
-        hasWhisper: false,
-        hasEspeak: false,
-      );
+    dir: '',
+    nathalieModel: '',
+    nathalieTokens: '',
+    rdhModel: '',
+    rdhTokens: '',
+    espeakDir: '',
+    whisperEncoder: '',
+    whisperDecoder: '',
+    whisperTokens: '',
+    hasNathalie: false,
+    hasRdh: false,
+    hasWhisper: false,
+    hasEspeak: false,
+  );
 
   factory ModelPathsInfo.fromMap(Map<Object?, Object?> map) {
     return ModelPathsInfo(
@@ -138,12 +138,15 @@ class SpeechBridgeEvent {
 /// nl-BE MP3 clips), AudioTrack (Sherpa-ONNX Belgian Piper PCM + Gemini Live),
 /// TextToSpeech, SpeechRecognizer, and 16kHz PCM Mic capture.
 class VlaamsAudioBridge {
-  static const MethodChannel _method =
-      MethodChannel('com.auravlaams.app/speech');
-  static const EventChannel _speechEvents =
-      EventChannel('com.auravlaams.app/speech_events');
-  static const EventChannel _pcmMic =
-      EventChannel('com.auravlaams.app/pcm_mic');
+  static const MethodChannel _method = MethodChannel(
+    'com.auravlaams.app/speech',
+  );
+  static const EventChannel _speechEvents = EventChannel(
+    'com.auravlaams.app/speech_events',
+  );
+  static const EventChannel _pcmMic = EventChannel(
+    'com.auravlaams.app/pcm_mic',
+  );
 
   StreamSubscription<dynamic>? _eventsSub;
   StreamSubscription<dynamic>? _micSub;
@@ -162,24 +165,21 @@ class VlaamsAudioBridge {
     if (_initialized) return;
     _initialized = true;
     try {
-      _eventsSub = _speechEvents.receiveBroadcastStream().listen(
-        (dynamic raw) {
-          if (raw is! Map) return;
-          final type = raw['type']?.toString() ?? '';
-          _eventController.add(
-            SpeechBridgeEvent(
-              type: type,
-              text: raw['text']?.toString() ?? '',
-              start: (raw['start'] as num?)?.toInt() ?? 0,
-              end: (raw['end'] as num?)?.toInt() ?? 0,
-              rms: (raw['rms'] as num?)?.toDouble() ?? 0.0,
-              code: (raw['code'] as num?)?.toInt() ?? 0,
-              utteranceId: raw['id']?.toString() ?? '',
-            ),
-          );
-        },
-        onError: (_) {},
-      );
+      _eventsSub = _speechEvents.receiveBroadcastStream().listen((dynamic raw) {
+        if (raw is! Map) return;
+        final type = raw['type']?.toString() ?? '';
+        _eventController.add(
+          SpeechBridgeEvent(
+            type: type,
+            text: raw['text']?.toString() ?? '',
+            start: (raw['start'] as num?)?.toInt() ?? 0,
+            end: (raw['end'] as num?)?.toInt() ?? 0,
+            rms: (raw['rms'] as num?)?.toDouble() ?? 0.0,
+            code: (raw['code'] as num?)?.toInt() ?? 0,
+            utteranceId: raw['id']?.toString() ?? '',
+          ),
+        );
+      }, onError: (_) {});
     } catch (_) {
       // Safe no-op in widget tests or non-Android previews
     }
@@ -292,14 +292,11 @@ class VlaamsAudioBridge {
 
   Future<bool> startPcmStreaming() async {
     try {
-      _micSub ??= _pcmMic.receiveBroadcastStream().listen(
-        (dynamic chunk) {
-          if (chunk is Uint8List) {
-            _pcmMicController.add(chunk);
-          }
-        },
-        onError: (_) {},
-      );
+      _micSub ??= _pcmMic.receiveBroadcastStream().listen((dynamic chunk) {
+        if (chunk is Uint8List) {
+          _pcmMicController.add(chunk);
+        }
+      }, onError: (_) {});
       final ok = await _method.invokeMethod<bool>('startPcmMic');
       await _method.invokeMethod<bool>('startPcmPlayer', {'sampleRate': 24000});
       return ok ?? false;
@@ -310,14 +307,11 @@ class VlaamsAudioBridge {
 
   Future<bool> startPcmMicOnly() async {
     try {
-      _micSub ??= _pcmMic.receiveBroadcastStream().listen(
-        (dynamic chunk) {
-          if (chunk is Uint8List) {
-            _pcmMicController.add(chunk);
-          }
-        },
-        onError: (_) {},
-      );
+      _micSub ??= _pcmMic.receiveBroadcastStream().listen((dynamic chunk) {
+        if (chunk is Uint8List) {
+          _pcmMicController.add(chunk);
+        }
+      }, onError: (_) {});
       final ok = await _method.invokeMethod<bool>('startPcmMic');
       return ok ?? false;
     } catch (_) {

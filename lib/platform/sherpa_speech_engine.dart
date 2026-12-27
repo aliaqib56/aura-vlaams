@@ -7,10 +7,7 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa_onnx;
 
 import 'vlaams_audio_bridge.dart';
 
-enum BelgianVoiceProfile {
-  nathalieFemale,
-  rdhMale,
-}
+enum BelgianVoiceProfile { nathalieFemale, rdhMale }
 
 /// Manages bundled Belgian Flemish MP3 clips (assets/audio/manifest.json) plus
 /// on-device Sherpa-ONNX Belgian Piper neural TTS (Nathalie & RDH) and
@@ -178,7 +175,9 @@ class SherpaSpeechEngine {
 
   /// Offline Whisper Dutch transcription fallback from captured 16kHz PCM16 audio.
   Future<String> transcribeDutchPcm16(Uint8List pcm16Bytes) async {
-    if (!_bindingsInitialized || !_paths.hasWhisper || pcm16Bytes.length < 3200) {
+    if (!_bindingsInitialized ||
+        !_paths.hasWhisper ||
+        pcm16Bytes.length < 3200) {
       return '';
     }
     final floatSamples = _pcm16ToFloat32(pcm16Bytes);

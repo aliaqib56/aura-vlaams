@@ -83,7 +83,14 @@ class IntentMatcher {
     final lower = learnerInput.toLowerCase();
 
     // Direct keyword triggers for high reliability even on very short broken phrases
-    if (_hasAny(lower, ['traag', 'slow', 'langzaam', 'herhaal', 'repeat', 'versta niet'])) {
+    if (_hasAny(lower, [
+      'traag',
+      'slow',
+      'langzaam',
+      'herhaal',
+      'repeat',
+      'versta niet',
+    ])) {
       for (final opt in options) {
         if (opt.intentKey.contains('repeat')) return opt;
       }
@@ -130,10 +137,7 @@ class IntentMatcher {
       v1[0] = i + 1;
       for (var j = 0; j < t.length; j++) {
         final cost = s.codeUnitAt(i) == t.codeUnitAt(j) ? 0 : 1;
-        v1[j + 1] = math.min(
-          v1[j] + 1,
-          math.min(v0[j + 1] + 1, v0[j] + cost),
-        );
+        v1[j + 1] = math.min(v1[j] + 1, math.min(v0[j + 1] + 1, v0[j] + cost));
       }
       for (var j = 0; j < v0.length; j++) {
         v0[j] = v1[j];

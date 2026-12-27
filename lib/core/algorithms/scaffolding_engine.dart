@@ -27,11 +27,9 @@ class AcousticZoomStep {
 /// metacognitive listening cycle: calibrates speech rate, Tussentaal density,
 /// and automatic visual X-Ray support based on real-time comprehension signals.
 class ScaffoldingEngine {
-  ScaffoldingEngine({
-    double initialRate = 0.88,
-    int initialTussentaalLevel = 1,
-  })  : _currentRate = initialRate.clamp(0.68, 1.12),
-        _tussentaalLevel = initialTussentaalLevel.clamp(0, 2);
+  ScaffoldingEngine({double initialRate = 0.88, int initialTussentaalLevel = 1})
+    : _currentRate = initialRate.clamp(0.68, 1.12),
+      _tussentaalLevel = initialTussentaalLevel.clamp(0, 2);
 
   final List<ListeningOutcome> _history = [];
   double _currentRate;
@@ -84,7 +82,8 @@ class ScaffoldingEngine {
         if (_tussentaalLevel > 0 && acc < 0.60) {
           _tussentaalLevel -= 1;
         }
-        reason = 'Akoestische Zoom actief: trager tempo + reducties uitgelicht.';
+        reason =
+            'Akoestische Zoom actief: trager tempo + reducties uitgelicht.';
       case ListeningOutcome.missedCheck:
         _currentRate = (_currentRate - 0.10).clamp(0.68, 1.10);
         if (_tussentaalLevel > 0) {
@@ -124,7 +123,8 @@ class ScaffoldingEngine {
           title: 'Stap 2 • Uitgesproken Standaardnederlands',
           speechRate: 0.82,
           textToSpeak: decoded.clearStandardText,
-          visualFocusHint: 'Alle ingekorte Vlaamse vormen zijn volledig uitgeschreven.',
+          visualFocusHint:
+              'Alle ingekorte Vlaamse vormen zijn volledig uitgeschreven.',
         );
       default:
         return AcousticZoomStep(
@@ -132,7 +132,8 @@ class ScaffoldingEngine {
           title: 'Stap 3 • Terug op echt Vlaams tempo',
           speechRate: _currentRate.clamp(0.88, 1.02),
           textToSpeak: decoded.rawText,
-          visualFocusHint: 'Hoor nu hoe de woorden aan elkaar kleven in Vlaanderen.',
+          visualFocusHint:
+              'Hoor nu hoe de woorden aan elkaar kleven in Vlaanderen.',
         );
     }
   }

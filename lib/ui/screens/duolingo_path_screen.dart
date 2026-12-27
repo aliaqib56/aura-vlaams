@@ -70,7 +70,9 @@ class DuolingoPathScreen extends StatelessWidget {
               lesson: unit.lessons[i],
               indexInUnit: i,
               accent: Color(unit.accentHex),
-              completed: controller.completedLessons.contains(unit.lessons[i].id),
+              completed: controller.completedLessons.contains(
+                unit.lessons[i].id,
+              ),
               isDark: isDark,
               onStart: () {
                 Navigator.of(context).push(
@@ -155,7 +157,8 @@ class _UnitBanner extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             unit.description,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14.5),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontSize: 14.5),
           ),
         ],
       ),
@@ -199,7 +202,9 @@ class _SteppingLessonNode extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(
-              color: completed ? AuraColors.emeraldOk : accent.withValues(alpha: 0.55),
+              color: completed
+                  ? AuraColors.emeraldOk
+                  : accent.withValues(alpha: 0.55),
               width: 1.6,
             ),
           ),
@@ -216,7 +221,9 @@ class _SteppingLessonNode extends StatelessWidget {
                         ? AuraColors.emeraldOk
                         : accent.withValues(alpha: 0.22),
                     child: Icon(
-                      completed ? Icons.check_rounded : Icons.play_arrow_rounded,
+                      completed
+                          ? Icons.check_rounded
+                          : Icons.play_arrow_rounded,
                       size: 28,
                       color: completed ? Colors.white : accent,
                     ),
@@ -236,9 +243,7 @@ class _SteppingLessonNode extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           lesson.subtitle,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
+                          style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(fontSize: 13.5),
                         ),
                         const SizedBox(height: 4),
@@ -316,14 +321,18 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
       case ExerciseType.visualChoice:
         ok = _selectedOption == _ex.correctIndex;
       case ExerciseType.buildSentence:
-        ok = _builtWords.join(' ').trim() == _ex.correctWordOrder.join(' ').trim();
+        ok =
+            _builtWords.join(' ').trim() ==
+            _ex.correctWordOrder.join(' ').trim();
       case ExerciseType.matchPairs:
         ok = _matchedPairs.length == _ex.matchLeft.length;
       case ExerciseType.speakRepeat:
         if (_spokenAttempt.isEmpty) {
           ok = true;
         } else {
-          ok = IntentMatcher.similarityScore(_spokenAttempt, _ex.vlaamsTarget) >= 0.30;
+          ok =
+              IntentMatcher.similarityScore(_spokenAttempt, _ex.vlaamsTarget) >=
+              0.30;
         }
     }
     setState(() => _isCorrect = ok);
@@ -387,11 +396,16 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton(
-                    style: FilledButton.styleFrom(minimumSize: const Size(0, 56)),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 56),
+                    ),
                     onPressed: () => Navigator.pop(context),
                     child: const Text(
                       'TERUG NAAR LEERPAD',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
@@ -404,7 +418,8 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
 
     final progress = (_step + 1) / widget.lesson.exercises.length;
     final canCheck = switch (_ex.type) {
-      ExerciseType.listenPick || ExerciseType.visualChoice => _selectedOption != null,
+      ExerciseType.listenPick ||
+      ExerciseType.visualChoice => _selectedOption != null,
       ExerciseType.buildSentence => _builtWords.isNotEmpty,
       ExerciseType.matchPairs => _matchedPairs.length == _ex.matchLeft.length,
       ExerciseType.speakRepeat => true,
@@ -441,21 +456,34 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                     runSpacing: 10,
                     children: [
                       FilledButton.icon(
-                        style: FilledButton.styleFrom(minimumSize: const Size(140, 52)),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(140, 52),
+                        ),
                         onPressed: () => _playExercisePrompt(slow: false),
                         icon: const Icon(Icons.volume_up_rounded, size: 24),
                         label: const Text(
                           'LUISTER',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                       FilledButton.tonalIcon(
-                        style: FilledButton.styleFrom(minimumSize: const Size(140, 52)),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(140, 52),
+                        ),
                         onPressed: () => _playExercisePrompt(slow: true),
-                        icon: const Icon(Icons.slow_motion_video_rounded, size: 24),
+                        icon: const Icon(
+                          Icons.slow_motion_video_rounded,
+                          size: 24,
+                        ),
                         label: const Text(
                           'TRAAG',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                     ],
@@ -474,7 +502,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                       ),
                       child: Text(
                         _ex.tip,
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -489,8 +520,8 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                 color: _isCorrect == null
                     ? Colors.transparent
                     : (_isCorrect!
-                        ? AuraColors.emeraldOk.withValues(alpha: 0.16)
-                        : AuraColors.softCoral.withValues(alpha: 0.16)),
+                          ? AuraColors.emeraldOk.withValues(alpha: 0.16)
+                          : AuraColors.softCoral.withValues(alpha: 0.16)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -503,7 +534,9 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
-                        color: _isCorrect! ? AuraColors.emeraldOk : AuraColors.softCoral,
+                        color: _isCorrect!
+                            ? AuraColors.emeraldOk
+                            : AuraColors.softCoral,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -520,7 +553,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                         : _nextExercise,
                     child: Text(
                       _isCorrect == null ? 'CONTROLEER' : 'VOLGENDE',
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ],
@@ -588,7 +624,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     _ex.options[i],
-                    style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
@@ -626,7 +665,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                   ActionChip(
                     label: Text(
                       w,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     onPressed: _isCorrect != null
                         ? null
@@ -650,7 +692,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                       : () => setState(() => _builtWords.add(w)),
                   child: Text(
                     w,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
             ],
@@ -671,19 +716,24 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                         backgroundColor: _matchedPairs.contains(i)
                             ? AuraColors.emeraldOk.withValues(alpha: 0.2)
                             : (_selectedPairLeft == _ex.matchLeft[i]
-                                ? AuraColors.auraTeal.withValues(alpha: 0.2)
-                                : null),
+                                  ? AuraColors.auraTeal.withValues(alpha: 0.2)
+                                  : null),
                       ),
                       onPressed: _matchedPairs.contains(i)
                           ? null
                           : () {
                               widget.controller.speakText(_ex.matchLeft[i]);
-                              setState(() => _selectedPairLeft = _ex.matchLeft[i]);
+                              setState(
+                                () => _selectedPairLeft = _ex.matchLeft[i],
+                              );
                             },
                       child: Text(
                         _ex.matchLeft[i],
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ),
@@ -711,7 +761,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                       child: Text(
                         _ex.matchRight[i],
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -730,7 +783,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                 children: [
                   Text(
                     _ex.vlaamsTarget,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                   if (_ex.phoneticHint.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -746,7 +802,10 @@ class _LessonPlayerPageState extends State<LessonPlayerPage> {
                   const SizedBox(height: 6),
                   Text(
                     _ex.englishMeaning,
-                    style: const TextStyle(fontSize: 15, fontStyle: FontStyle.italic),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
                 ],
               ),

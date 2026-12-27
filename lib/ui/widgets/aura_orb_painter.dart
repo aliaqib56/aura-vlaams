@@ -4,13 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/aura_theme.dart';
 
-enum OrbVisualState {
-  idle,
-  listening,
-  speaking,
-  liveFullDuplex,
-  thinking,
-}
+enum OrbVisualState { idle, listening, speaking, liveFullDuplex, thinking }
 
 class AuraAcousticOrb extends StatefulWidget {
   const AuraAcousticOrb({
@@ -88,9 +82,9 @@ class _AuraAcousticOrbState extends State<AuraAcousticOrb>
             Text(
               widget.caption,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: _primaryColor(widget.state),
-                  ),
+                fontWeight: FontWeight.w700,
+                color: _primaryColor(widget.state),
+              ),
             ),
           ],
         ],
@@ -171,20 +165,24 @@ class _AuraOrbPainter extends CustomPainter {
       OrbVisualState.idle => 0.04 * math.sin(phase * 2),
       OrbVisualState.listening => 0.12 * energy + 0.04 * math.sin(phase * 4),
       OrbVisualState.speaking => 0.09 + 0.06 * math.sin(phase * 5),
-      OrbVisualState.liveFullDuplex => 0.10 * math.max(energy, 0.4) + 0.05 * math.sin(phase * 4),
+      OrbVisualState.liveFullDuplex =>
+        0.10 * math.max(energy, 0.4) + 0.05 * math.sin(phase * 4),
       OrbVisualState.thinking => 0.06 * math.sin(phase * 6),
     };
 
     // Outer ambient halo
     final haloPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          primary.withValues(alpha: isDark ? 0.34 : 0.24),
-          secondary.withValues(alpha: 0.09),
-          Colors.transparent,
-        ],
-        stops: const [0.25, 0.68, 1.0],
-      ).createShader(Rect.fromCircle(center: center, radius: size.width * 0.52));
+      ..shader =
+          RadialGradient(
+            colors: [
+              primary.withValues(alpha: isDark ? 0.34 : 0.24),
+              secondary.withValues(alpha: 0.09),
+              Colors.transparent,
+            ],
+            stops: const [0.25, 0.68, 1.0],
+          ).createShader(
+            Rect.fromCircle(center: center, radius: size.width * 0.52),
+          );
     canvas.drawCircle(center, size.width * 0.52, haloPaint);
 
     // Three harmonic wave rings around the core
@@ -192,14 +190,16 @@ class _AuraOrbPainter extends CustomPainter {
       final path = Path();
       final ringRadius = baseR * (1.16 + ring * 0.13 + pulseBoost);
       final freq = 5 + ring * 2;
-      final amp = (state == OrbVisualState.idle ? 2.2 : 5.5 + energy * 8.0) /
+      final amp =
+          (state == OrbVisualState.idle ? 2.2 : 5.5 + energy * 8.0) /
           (ring + 1);
       final direction = ring.isEven ? 1.0 : -1.0;
 
       const steps = 96;
       for (int i = 0; i <= steps; i++) {
         final theta = (i / steps) * math.pi * 2;
-        final wave = math.sin(theta * freq + phase * direction * (ring + 1)) * amp +
+        final wave =
+            math.sin(theta * freq + phase * direction * (ring + 1)) * amp +
             math.cos(theta * (freq - 2) - phase * 2) * (amp * 0.4);
         final r = ringRadius + wave;
         final pt = Offset(

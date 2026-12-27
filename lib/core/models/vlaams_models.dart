@@ -19,18 +19,13 @@ enum ScenarioDomain {
   daily,
 }
 
-enum FsrsCardPhase {
-  newCard,
-  learning,
-  review,
-  relearning,
-}
+enum FsrsCardPhase { newCard, learning, review, relearning }
 
 enum FsrsRating {
   again, // Missed it completely
-  hard,  // Caught bits after slowing
-  good,  // Understood clearly
-  easy,  // Instant reflex at normal speed
+  hard, // Caught bits after slowing
+  good, // Understood clearly
+  easy, // Instant reflex at normal speed
 }
 
 class TussentaalRule {
@@ -297,17 +292,17 @@ class FsrsCardState {
   final String? nextDueIso;
 
   Map<String, dynamic> toJson() => {
-        'cardId': cardId,
-        'stability': stability,
-        'difficulty': difficulty,
-        'elapsedDays': elapsedDays,
-        'scheduledDays': scheduledDays,
-        'reps': reps,
-        'lapses': lapses,
-        'phase': phase.name,
-        'lastReviewIso': lastReviewIso,
-        'nextDueIso': nextDueIso,
-      };
+    'cardId': cardId,
+    'stability': stability,
+    'difficulty': difficulty,
+    'elapsedDays': elapsedDays,
+    'scheduledDays': scheduledDays,
+    'reps': reps,
+    'lapses': lapses,
+    'phase': phase.name,
+    'lastReviewIso': lastReviewIso,
+    'nextDueIso': nextDueIso,
+  };
 }
 
 class ChatTurn {

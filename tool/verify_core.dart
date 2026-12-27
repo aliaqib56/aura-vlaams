@@ -34,9 +34,15 @@ Future<void> main() async {
   final now = DateTime.utc(2026, 12, 27, 16, 0);
   final card0 = FsrsCardState.initial('lc_market_1');
   final afterGood = fsrs.review(card0, FsrsRating.good, now: now);
-  _expect(afterGood.phase == FsrsCardPhase.review, 'FSRS Good enters review phase');
+  _expect(
+    afterGood.phase == FsrsCardPhase.review,
+    'FSRS Good enters review phase',
+  );
   _expect(afterGood.stability > 2.5, 'FSRS Good initial stability > 2.5');
-  _expect(afterGood.reps == 1 && afterGood.lapses == 0, 'FSRS reps/lapses updated');
+  _expect(
+    afterGood.reps == 1 && afterGood.lapses == 0,
+    'FSRS reps/lapses updated',
+  );
 
   final afterRepeatGood = fsrs.review(
     afterGood,
@@ -59,7 +65,10 @@ Future<void> main() async {
   );
 
   final restored = FsrsCardState.fromJson(afterAgain.toJson());
-  _expect(restored.cardId == afterAgain.cardId, 'FsrsCardState JSON round-trip');
+  _expect(
+    restored.cardId == afterAgain.cardId,
+    'FsrsCardState JSON round-trip',
+  );
 
   // 2. Tussentaal Decoder Checks
   final decoder = TussentaalDecoder();
@@ -70,11 +79,19 @@ Future<void> main() async {
     'Decoder expands wa doedegij -> wat doe jij',
   );
 
-  final dec2 = decoder.decode("Doe mij ne kilo patatten en ajuin, alstublieft.");
-  _expect(dec2.belgicismCount >= 2, 'Decoder tags patatten & ajuin as Belgicisms');
+  final dec2 = decoder.decode(
+    "Doe mij ne kilo patatten en ajuin, alstublieft.",
+  );
+  _expect(
+    dec2.belgicismCount >= 2,
+    'Decoder tags patatten & ajuin as Belgicisms',
+  );
 
   // 3. Scaffolding & 3-Step Acoustic Zoom
-  final scaffold = ScaffoldingEngine(initialRate: 0.90, initialTussentaalLevel: 2);
+  final scaffold = ScaffoldingEngine(
+    initialRate: 0.90,
+    initialTussentaalLevel: 2,
+  );
   final recSlow = scaffold.recordOutcome(ListeningOutcome.requestedSlowOrXray);
   _expect(recSlow.speechRate < 0.90, 'Scaffolding lowers rate');
   _expect(recSlow.autoShowXray, 'Scaffolding enables auto X-Ray');
@@ -87,23 +104,41 @@ Future<void> main() async {
   _expect(scorePatat > 0.50, 'IntentMatcher maps patatten == aardappelen');
 
   // 5. Scenario Graph & Corpus Integrity
-  _expect(VlaamsCorpus.listeningDeck.length >= 12, 'Listening deck has >= 12 cards');
-  _expect(VlaamsCorpus.belgicisms.length >= 25, 'Belgicisms list has >= 25 entries');
+  _expect(
+    VlaamsCorpus.listeningDeck.length >= 12,
+    'Listening deck has >= 12 cards',
+  );
+  _expect(
+    VlaamsCorpus.belgicisms.length >= 25,
+    'Belgicisms list has >= 25 entries',
+  );
   for (final sc in ScenariosData.all) {
-    _expect(sc.turns.containsKey(sc.entryTurnId), 'Scenario ${sc.id} entryTurnId');
+    _expect(
+      sc.turns.containsKey(sc.entryTurnId),
+      'Scenario ${sc.id} entryTurnId',
+    );
     _expect(sc.hotspots.isNotEmpty, 'Scenario ${sc.id} hotspots');
-    _expect(sc.turns.values.any((t) => t.isTerminal), 'Scenario ${sc.id} terminal');
+    _expect(
+      sc.turns.values.any((t) => t.isTerminal),
+      'Scenario ${sc.id} terminal',
+    );
   }
 
   // 6. Duolingo 8-Unit Curriculum Integrity
   _expect(DuolingoCurriculum.units.length == 8, '8 Duolingo units exist');
-  _expect(DuolingoCurriculum.totalLessonsCount >= 12, 'At least 12 lessons exist');
+  _expect(
+    DuolingoCurriculum.totalLessonsCount >= 12,
+    'At least 12 lessons exist',
+  );
   for (final unit in DuolingoCurriculum.units) {
     _expect(unit.lessons.isNotEmpty, 'Unit ${unit.id} has lessons');
     for (final lesson in unit.lessons) {
       _expect(lesson.exercises.isNotEmpty, 'Lesson ${lesson.id} has exercises');
       for (final ex in lesson.exercises) {
-        _expect(ex.vlaamsTarget.isNotEmpty, 'Exercise ${ex.id} has vlaamsTarget');
+        _expect(
+          ex.vlaamsTarget.isNotEmpty,
+          'Exercise ${ex.id} has vlaamsTarget',
+        );
         if (ex.type == ExerciseType.listenPick ||
             ex.type == ExerciseType.visualChoice) {
           _expect(
@@ -119,7 +154,8 @@ Future<void> main() async {
           }
         } else if (ex.type == ExerciseType.matchPairs) {
           _expect(
-            ex.matchLeft.isNotEmpty && ex.matchLeft.length == ex.matchRight.length,
+            ex.matchLeft.isNotEmpty &&
+                ex.matchLeft.length == ex.matchRight.length,
             'Exercise ${ex.id} balanced matchPairs',
           );
         }
@@ -130,7 +166,10 @@ Future<void> main() async {
   // 7. Offline Vlaams Agent & Gemini Fallback
   final agent = OfflineVlaamsAgent();
   final rVocab = agent.respond('Wat betekent goesting?');
-  _expect(rVocab.vlaamsText.toLowerCase().contains('goesting'), 'Agent explains goesting');
+  _expect(
+    rVocab.vlaamsText.toLowerCase().contains('goesting'),
+    'Agent explains goesting',
+  );
 
   final gemini = GeminiTutorService();
   final fallback = await gemini.askTutor(

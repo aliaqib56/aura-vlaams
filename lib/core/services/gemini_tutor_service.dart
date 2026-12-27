@@ -6,12 +6,7 @@ import 'dart:typed_data';
 import '../algorithms/tussentaal_decoder.dart';
 import 'offline_vlaams_agent.dart';
 
-enum LiveConnectionState {
-  disconnected,
-  connecting,
-  connected,
-  error,
-}
+enum LiveConnectionState { disconnected, connecting, connected, error }
 
 /// Dual-engine Gemini AI integration for Belgian Flemish (nl-BE) coaching:
 /// 1) Gemini REST (`gemini-2.5-flash`) returning structured Flemish + Standard +
@@ -22,14 +17,15 @@ class GeminiTutorService {
   GeminiTutorService({
     TussentaalDecoder? decoder,
     OfflineVlaamsAgent? offlineFallback,
-  })  : _decoder = decoder ?? TussentaalDecoder(),
-        _offlineFallback = offlineFallback ?? OfflineVlaamsAgent();
+  }) : _decoder = decoder ?? TussentaalDecoder(),
+       _offlineFallback = offlineFallback ?? OfflineVlaamsAgent();
 
   final TussentaalDecoder _decoder;
   final OfflineVlaamsAgent _offlineFallback;
 
   static const String defaultTextModel = 'gemini-2.5-flash';
-  static const String defaultLiveModel = 'gemini-2.5-flash-native-audio-preview-12-2025';
+  static const String defaultLiveModel =
+      'gemini-2.5-flash-native-audio-preview-12-2025';
 
   WebSocket? _liveSocket;
   LiveConnectionState _liveState = LiveConnectionState.disconnected;
@@ -103,7 +99,8 @@ Belangrijke Vlaamse focus:
           .map((e) => '${e.isUser ? "Learner" : "AURA"}: ${e.text}')
           .join('\n');
 
-      final prompt = '''
+      final prompt =
+          '''
 ${buildFlemishSystemPrompt(tussentaalLevel: tussentaalLevel, scenarioContext: scenarioContext)}
 
 Antwoord STRIKT als geldig JSON-object zonder markdown-hekjes met deze velden:
@@ -124,9 +121,9 @@ Learner: $userText
         'contents': [
           {
             'parts': [
-              {'text': prompt}
-            ]
-          }
+              {'text': prompt},
+            ],
+          },
         ],
         'generationConfig': {
           'temperature': 0.65,
@@ -134,7 +131,8 @@ Learner: $userText
         },
       });
 
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 12);
+      final client = HttpClient()
+        ..connectionTimeout = const Duration(seconds: 12);
       try {
         final req = await client.postUrl(uri);
         req.headers.contentType = ContentType.json;
@@ -166,9 +164,7 @@ Learner: $userText
                 vlaamsText: vlaams,
                 clearDutch: clear,
                 englishTranslation: eng,
-                coachingTip: tip.isNotEmpty
-                    ? tip
-                    : 'Tap any word in the bubble to see Tussentaal reductions.',
+                coachingTip: tip.isNotEmpty ? tip : 'Tap any word in the bubble to see Tussentaal reductions.',
                 decoded: _decoder.decode(
                   vlaams,
                   knownClearDutch: clear,
@@ -214,9 +210,8 @@ Learner: $userText
     try {
       final url =
           'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=$cleanKey';
-      _liveSocket = await WebSocket.connect(url).timeout(
-        const Duration(seconds: 12),
-      );
+      _liveSocket = await WebSocket.connect(url)
+          .timeout(const Duration(seconds: 12));
 
       _liveSocket!.listen(
         _handleLiveServerMessage,
@@ -235,20 +230,20 @@ Learner: $userText
             'responseModalities': ['AUDIO'],
             'speechConfig': {
               'voiceConfig': {
-                'prebuiltVoiceConfig': {'voiceName': voiceName}
-              }
-            }
+                'prebuiltVoiceConfig': {'voiceName': voiceName},
+              },
+            },
           },
           'outputAudioTranscription': {},
           'systemInstruction': {
             'parts': [
               {
                 'text':
-                    '${buildFlemishSystemPrompt(tussentaalLevel: tussentaalLevel, scenarioContext: scenarioContext)}\nSpreek met een zachte, warme Vlaamse (Belgisch-Nederlandse) intonatie en zachte G.'
-              }
-            ]
-          }
-        }
+                    '${buildFlemishSystemPrompt(tussentaalLevel: tussentaalLevel, scenarioContext: scenarioContext)}\nSpreek met een zachte, warme Vlaamse (Belgisch-Nederlandse) intonatie en zachte G.',
+              },
+            ],
+          },
+        },
       };
       _liveSocket!.add(jsonEncode(setupFrame));
       _setLiveState(LiveConnectionState.connected);
@@ -265,35 +260,39 @@ Learner: $userText
     if (ws == null || _liveState != LiveConnectionState.connected) return;
     if (pcmBytes.isEmpty) return;
 
-    ws.add(jsonEncode({
-      'realtimeInput': {
-        'mediaChunks': [
-          {
-            'mimeType': 'audio/pcm;rate=16000',
-            'data': base64Encode(pcmBytes),
-          }
-        ]
-      }
-    }));
+    ws.add(
+      jsonEncode({
+        'realtimeInput': {
+          'mediaChunks': [
+            {
+              'mimeType': 'audio/pcm;rate=16000',
+              'data': base64Encode(pcmBytes),
+            },
+          ],
+        },
+      }),
+    );
   }
 
   /// Sends an explicit text prompt into the active Live audio session.
   void sendLiveTextPrompt(String text) {
     final ws = _liveSocket;
     if (ws == null || _liveState != LiveConnectionState.connected) return;
-    ws.add(jsonEncode({
-      'clientContent': {
-        'turns': [
-          {
-            'role': 'user',
-            'parts': [
-              {'text': text}
-            ]
-          }
-        ],
-        'turnComplete': true,
-      }
-    }));
+    ws.add(
+      jsonEncode({
+        'clientContent': {
+          'turns': [
+            {
+              'role': 'user',
+              'parts': [
+                {'text': text},
+              ],
+            },
+          ],
+          'turnComplete': true,
+        },
+      }),
+    );
   }
 
   Future<void> disconnectLiveSession() async {
@@ -316,7 +315,8 @@ Learner: $userText
         _bargeInController.add(true);
       }
 
-      final outputTx = serverContent['outputTranscription'] as Map<String, dynamic>?;
+      final outputTx =
+          serverContent['outputTranscription'] as Map<String, dynamic>?;
       final txText = outputTx?['text'] as String?;
       if (txText != null && txText.isNotEmpty) {
         _transcriptController.add(txText);

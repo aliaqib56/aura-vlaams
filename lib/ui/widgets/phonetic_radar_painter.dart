@@ -33,7 +33,9 @@ class FlemishArticulationDiagram extends StatelessWidget {
               Icon(
                 Icons.hearing_rounded,
                 size: 18,
-                color: showFlemishMode ? AuraColors.auraTeal : AuraColors.softCoral,
+                color: showFlemishMode
+                    ? AuraColors.auraTeal
+                    : AuraColors.softCoral,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -41,7 +43,8 @@ class FlemishArticulationDiagram extends StatelessWidget {
                   showFlemishMode
                       ? 'Zachte Vlaamse G (Palataal • Zacht & Melodieus)'
                       : 'Harde Hollandse G (Keelklank • Ruw & Snel)',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 14),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontSize: 14),
                 ),
               ),
             ],
@@ -62,7 +65,8 @@ class FlemishArticulationDiagram extends StatelessWidget {
             showFlemishMode
                 ? 'In Vlaanderen ontspant de keel: de G klinkt zacht vooraan/midden op het gehemelte ("goeiedag", "goesting", "vertraging").'
                 : 'In Nederland schuurt de G achteraan in de keel en ligt het spreektempo gemiddeld ~15% hoger.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontSize: 13),
           ),
         ],
       ),
@@ -104,7 +108,8 @@ class _ArticulationWavePainter extends CustomPainter {
       final env = math.sin(t * math.pi);
       final dy = isFlemish
           ? math.sin(t * math.pi * 6) * 16 * env
-          : (math.sin(t * math.pi * 24) * 18 + math.cos(t * math.pi * 39) * 8) * env;
+          : (math.sin(t * math.pi * 24) * 18 + math.cos(t * math.pi * 39) * 8) *
+                env;
       if (i == 0) {
         wave.moveTo(x, midY + dy);
       } else {
@@ -237,7 +242,10 @@ class _MasteryRadarPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      tp.paint(canvas, Offset(labelPt.dx - tp.width / 2, labelPt.dy - tp.height / 2));
+      tp.paint(
+        canvas,
+        Offset(labelPt.dx - tp.width / 2, labelPt.dy - tp.height / 2),
+      );
     }
 
     // Data polygon

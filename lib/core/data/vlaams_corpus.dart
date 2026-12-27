@@ -23,7 +23,8 @@ class VlaamsCorpus {
       standardDutch: 'het is',
       english: 'it is',
       category: TussentaalCategory.reduction,
-      phoneticTip: '"Het" reduces to a barely audible /t/ glued directly to "is".',
+      phoneticTip:
+          '"Het" reduces to a barely audible /t/ glued directly to "is".',
       exampleVlaams: "'t Is vandaag wa druk op de markt.",
       exampleStandard: 'Het is vandaag wat druk op de markt.',
       exampleEnglish: 'It is a bit busy at the market today.',
@@ -100,7 +101,8 @@ class VlaamsCorpus {
       standardDutch: 'jij bent / u bent',
       english: 'you are',
       category: TussentaalCategory.pronoun,
-      phoneticTip: 'Flemish keeps the verb stem "zijt" with "ge/gij" instead of "bent".',
+      phoneticTip:
+          'Flemish keeps the verb stem "zijt" with "ge/gij" instead of "bent".',
       exampleVlaams: 'Ge zijt heel vriendelijk, merci.',
       exampleStandard: 'U bent heel vriendelijk, dank u.',
       exampleEnglish: 'You are very kind, thank you.',
@@ -133,7 +135,8 @@ class VlaamsCorpus {
       standardDutch: 'kun jij / kunt u',
       english: 'can you',
       category: TussentaalCategory.enclitic,
-      phoneticTip: '"Kunt + ge" merges into "kunde" — very common in shops and clinics.',
+      phoneticTip:
+          '"Kunt + ge" merges into "kunde" — very common in shops and clinics.',
       exampleVlaams: 'Kunde da nog ne keer herhalen?',
       exampleStandard: 'Kunt u dat nog een keer herhalen?',
       exampleEnglish: 'Can you repeat that one more time?',
@@ -177,7 +180,8 @@ class VlaamsCorpus {
       standardDutch: 'ik heb',
       english: 'I have',
       category: TussentaalCategory.reduction,
-      phoneticTip: 'Unstressed "ik" clips down to a sharp /k/ attached to the verb.',
+      phoneticTip:
+          'Unstressed "ik" clips down to a sharp /k/ attached to the verb.',
       exampleVlaams: "'k Heb pijn in mijne buik.",
       exampleStandard: 'Ik heb pijn in mijn buik.',
       exampleEnglish: 'I have pain in my stomach.',
@@ -199,7 +203,8 @@ class VlaamsCorpus {
       standardDutch: 'eens / een keer',
       english: 'once / just (softener)',
       category: TussentaalCategory.lexicon,
-      phoneticTip: 'Used like a friendly softener: "Zeg ne keer" = "Tell me / Hey".',
+      phoneticTip:
+          'Used like a friendly softener: "Zeg ne keer" = "Tell me / Hey".',
       exampleVlaams: 'Wacht ne keer, ik kijk het na.',
       exampleStandard: 'Wacht eens even, ik kijk het na.',
       exampleEnglish: 'Wait a moment, I will check it.',
@@ -265,7 +270,8 @@ class VlaamsCorpus {
       standardDutch: 'niet meer',
       english: 'no longer / not anymore',
       category: TussentaalCategory.negation,
-      phoneticTip: 'Often heard in markets when stock runs out: "\'k Heb er nie meer."',
+      phoneticTip:
+          'Often heard in markets when stock runs out: "\'k Heb er nie meer."',
       exampleVlaams: 'Sorry, aardbeien heb ik nie meer.',
       exampleStandard: 'Sorry, aardbeien heb ik niet meer.',
       exampleEnglish: 'Sorry, I do not have strawberries anymore.',
@@ -306,7 +312,8 @@ class VlaamsCorpus {
       english: 'orange (fruit)',
       phoneticGuide: 'ah-puhl-SEEN',
       domain: ScenarioDomain.market,
-      usageNote: 'Commonly heard at Belgian fruit stands alongside sinaasappel.',
+      usageNote:
+          'Commonly heard at Belgian fruit stands alongside sinaasappel.',
       registerLevel: 'colloquial',
     ),
     BelgicismEntry(
@@ -369,7 +376,8 @@ class VlaamsCorpus {
       english: 'doctor sick note',
       phoneticGuide: 'DOK-turs-breef-yuh',
       domain: ScenarioDomain.hospital,
-      usageNote: 'Essential in Belgium to give to your employer or school when sick.',
+      usageNote:
+          'Essential in Belgium to give to your employer or school when sick.',
       registerLevel: 'polite',
     ),
     BelgicismEntry(
@@ -414,7 +422,8 @@ class VlaamsCorpus {
       english: 'craving / desire / mood for',
       phoneticGuide: 'KHOOS-ting (soft G)',
       domain: ScenarioDomain.daily,
-      usageNote: 'One of the most beloved Flemish words: "Hebde goesting in koffie?"',
+      usageNote:
+          'One of the most beloved Flemish words: "Hebde goesting in koffie?"',
       registerLevel: 'colloquial',
     ),
     BelgicismEntry(
@@ -441,7 +450,8 @@ class VlaamsCorpus {
       english: 'exactly / right / just now',
       phoneticGuide: 'yowst',
       domain: ScenarioDomain.hospital,
-      usageNote: 'Doctors ask "Waar doet het juist pijn?" meaning "Where exactly?".',
+      usageNote:
+          'Doctors ask "Waar doet het juist pijn?" meaning "Where exactly?".',
       registerLevel: 'polite',
     ),
     BelgicismEntry(
@@ -459,7 +469,8 @@ class VlaamsCorpus {
       english: 'Belgian eID / residence card',
       phoneticGuide: 'ee-den-ti-TEITS-kaart',
       domain: ScenarioDomain.municipality,
-      usageNote: 'Required at hospitals, pharmacies, and town halls in Belgium.',
+      usageNote:
+          'Required at hospitals, pharmacies, and town halls in Belgium.',
       registerLevel: 'polite',
     ),
     BelgicismEntry(
@@ -540,7 +551,8 @@ class VlaamsCorpus {
       english: 'city hall / municipality',
       phoneticGuide: 'STAHD-howse / khuh-MAYN-tuh-howse',
       domain: ScenarioDomain.municipality,
-      usageNote: 'For registration, address check (wijkagent), and residence cards.',
+      usageNote:
+          'For registration, address check (wijkagent), and residence cards.',
       registerLevel: 'polite',
     ),
   ];
@@ -564,8 +576,10 @@ class VlaamsCorpus {
     ListeningCard(
       id: 'lc_market_2',
       domain: ScenarioDomain.market,
-      tussentaalAudioText: 'Doe mij maar ne kilo patatten en nen halven kilo ajuin.',
-      clearStandardText: 'Geef mij maar een kilo aardappelen en een halve kilo uien.',
+      tussentaalAudioText:
+          'Doe mij maar ne kilo patatten en nen halven kilo ajuin.',
+      clearStandardText:
+          'Geef mij maar een kilo aardappelen en een halve kilo uien.',
       englishMeaning: 'Give me a kilo of potatoes and half a kilo of onions.',
       options: [
         'Give me two kilos of apples and fresh bread.',
@@ -594,9 +608,11 @@ class VlaamsCorpus {
     ListeningCard(
       id: 'lc_hosp_1',
       domain: ScenarioDomain.hospital,
-      tussentaalAudioText: 'Hebde uw identiteitskaart en ne klever van de mutualiteit bij?',
+      tussentaalAudioText:
+          'Hebde uw identiteitskaart en ne klever van de mutualiteit bij?',
       clearStandardText: 'Hebt u uw identiteitskaart en een sticker van het ziekenfonds bij u?',
-      englishMeaning: 'Do you have your ID card and a health fund sticker with you?',
+      englishMeaning:
+          'Do you have your ID card and a health fund sticker with you?',
       options: [
         'Do you have your ID card and health insurance sticker with you?',
         'Have you taken your headache medicine this morning?',
@@ -626,7 +642,8 @@ class VlaamsCorpus {
       domain: ScenarioDomain.hospital,
       tussentaalAudioText: 'Ge moet nie bang zijn, de dokter komt sebiet.',
       clearStandardText: 'U hoeft niet bang te zijn, de dokter komt zo meteen.',
-      englishMeaning: 'You do not need to worry, the doctor will be right here.',
+      englishMeaning:
+          'You do not need to worry, the doctor will be right here.',
       options: [
         'The pharmacy is closed until tomorrow morning.',
         'You do not need to worry, the doctor is coming shortly.',
@@ -634,14 +651,17 @@ class VlaamsCorpus {
       ],
       correctIndex: 1,
       acousticFeatureTag: 'ge moet nie + sebiet',
-      phoneticTip: '"Nie" drops the -t; "sebiet" always means "very soon / shortly".',
+      phoneticTip:
+          '"Nie" drops the -t; "sebiet" always means "very soon / shortly".',
     ),
     ListeningCard(
       id: 'lc_pharm_1',
       domain: ScenarioDomain.pharmacy,
-      tussentaalAudioText: 'Das op voorschrift, da kunt ge nie zomaar meenemen.',
+      tussentaalAudioText:
+          'Das op voorschrift, da kunt ge nie zomaar meenemen.',
       clearStandardText: 'Dat is op doktersvoorschrift, dat kunt u niet zonder voorschrift kopen.',
-      englishMeaning: 'That requires a prescription, you cannot take it just like that.',
+      englishMeaning:
+          'That requires a prescription, you cannot take it just like that.',
       options: [
         'You can buy that over the counter without a note.',
         'Keep this bottle inside your refrigerator.',
@@ -654,9 +674,12 @@ class VlaamsCorpus {
     ListeningCard(
       id: 'lc_pharm_2',
       domain: ScenarioDomain.pharmacy,
-      tussentaalAudioText: 'Neemt er eentje smorgens en eentje savonds na het eten.',
-      clearStandardText: "Neem er één 's morgens en één 's avonds na de maaltijd.",
-      englishMeaning: 'Take one in the morning and one in the evening after eating.',
+      tussentaalAudioText:
+          'Neemt er eentje smorgens en eentje savonds na het eten.',
+      clearStandardText:
+          "Neem er één 's morgens en één 's avonds na de maaltijd.",
+      englishMeaning:
+          'Take one in the morning and one in the evening after eating.',
       options: [
         'Take one in the morning and one in the evening after food.',
         'Drink plenty of water before sleeping only.',
@@ -670,7 +693,8 @@ class VlaamsCorpus {
       id: 'lc_bakery_1',
       domain: ScenarioDomain.bakery,
       tussentaalAudioText: 'Mag da wit brood gesneden zijn of heel laten?',
-      clearStandardText: 'Moet dat witte brood gesneden worden, of heel blijven?',
+      clearStandardText:
+          'Moet dat witte brood gesneden worden, of heel blijven?',
       englishMeaning: 'Should that white bread be sliced, or left whole?',
       options: [
         'Would you like four croissants instead?',
@@ -685,7 +709,8 @@ class VlaamsCorpus {
       id: 'lc_muni_1',
       domain: ScenarioDomain.municipality,
       tussentaalAudioText: 'Kunde binnen twee weken langskomen voor uw kaart?',
-      clearStandardText: 'Kunt u over twee weken langskomen om uw kaart af te halen?',
+      clearStandardText:
+          'Kunt u over twee weken langskomen om uw kaart af te halen?',
       englishMeaning: 'Can you come by in two weeks to pick up your card?',
       options: [
         'Your address check is scheduled for tomorrow afternoon.',
@@ -733,8 +758,10 @@ class VlaamsCorpus {
     '80': 'tachtig (watch the leading T: TAHKH-tikh)',
     '90': 'negentig (NAY-khuhn-tikh with soft Flemish G)',
     '1.50': 'anderhalve euro / één euro vijftig',
-    'halfvijf': '4:30! In Dutch "half vijf" means halfway TO five (4:30), NOT 5:30!',
+    'halfvijf':
+        '4:30! In Dutch "half vijf" means halfway TO five (4:30), NOT 5:30!',
     'kwart voor zes': '5:45 (quarter before six)',
-    'kwart na vijf': '5:15 (Flemish prefers "kwart na" instead of NL "kwart over"!)',
+    'kwart na vijf':
+        '5:15 (Flemish prefers "kwart na" instead of NL "kwart over"!)',
   };
 }

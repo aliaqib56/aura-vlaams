@@ -17,7 +17,8 @@ class TussentaalDecoder {
     for (final b in VlaamsCorpus.belgicisms) b.vlaams.toLowerCase(): b,
   };
 
-  static const Map<String, ({String std, String en, String note})> _extraContractions = {
+  static const Map<String, ({String std, String en, String note})>
+  _extraContractions = {
     'ist': (
       std: 'is het',
       en: 'is it',
@@ -51,7 +52,8 @@ class TussentaalDecoder {
     'den': (
       std: 'de',
       en: 'the (masc.)',
-      note: 'Flemish keeps -n before vowels/d/t/b/h: "den dokter", "den trein".',
+      note:
+          'Flemish keeps -n before vowels/d/t/b/h: "den dokter", "den trein".',
     ),
     'mijne': (
       std: 'mijn',
@@ -135,7 +137,8 @@ class TussentaalDecoder {
     ),
   };
 
-  static const Map<String, ({String std, String en, String note})> _multiWordPhrases = {
+  static const Map<String, ({String std, String en, String note})>
+  _multiWordPhrases = {
     "'t is": (
       std: 'het is',
       en: 'it is',
@@ -229,7 +232,9 @@ class TussentaalDecoder {
               ),
             );
             stdWords.add('${entry.std}$trailing');
-            tips.add('${_stripPunctuation(slice)} → ${entry.std}: ${entry.note}');
+            tips.add(
+              '${_stripPunctuation(slice)} → ${entry.std}: ${entry.note}',
+            );
             i += span;
             matchedMulti = true;
             break;
@@ -260,7 +265,9 @@ class TussentaalDecoder {
           ),
         );
         stdWords.add(std);
-        tips.add('${rule.spokenForm} → ${rule.standardDutch}: ${rule.phoneticTip}');
+        tips.add(
+          '${rule.spokenForm} → ${rule.standardDutch}: ${rule.phoneticTip}',
+        );
       } else if (extra != null) {
         final std = '$leading${extra.std}$trailing';
         tokens.add(
@@ -303,7 +310,8 @@ class TussentaalDecoder {
     }
 
     final chunks = segmentProsodicChunks(trimmed);
-    final clearOut = (knownClearDutch != null && knownClearDutch.trim().isNotEmpty)
+    final clearOut =
+        (knownClearDutch != null && knownClearDutch.trim().isNotEmpty)
         ? knownClearDutch.trim()
         : stdWords.join(' ');
 
@@ -335,7 +343,17 @@ class TussentaalDecoder {
         .toList();
 
     final chunks = <String>[];
-    const splitWords = {'en', 'of', 'maar', 'want', 'omdat', 'als', 'dan', 'voor', 'naar'};
+    const splitWords = {
+      'en',
+      'of',
+      'maar',
+      'want',
+      'omdat',
+      'als',
+      'dan',
+      'voor',
+      'naar',
+    };
 
     for (final clause in clauseParts) {
       final words = clause.trim().split(RegExp(r'\s+'));

@@ -39,7 +39,8 @@ class XraySentenceStrip extends StatelessWidget {
       final end = start + tok.surface.length;
       cursor = end;
 
-      final isCurrentlySpoken = highlightStart >= 0 &&
+      final isCurrentlySpoken =
+          highlightStart >= 0 &&
           highlightEnd > highlightStart &&
           highlightStart < end &&
           highlightEnd > start;
@@ -59,15 +60,15 @@ class XraySentenceStrip extends StatelessWidget {
               color: isCurrentlySpoken
                   ? AuraColors.auraTeal.withValues(alpha: 0.30)
                   : (showXrayBadges && isAnnotated
-                      ? accent.withValues(alpha: isDark ? 0.14 : 0.12)
-                      : Colors.transparent),
+                        ? accent.withValues(alpha: isDark ? 0.14 : 0.12)
+                        : Colors.transparent),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isCurrentlySpoken
                     ? AuraColors.auraTeal
                     : (showXrayBadges && isAnnotated
-                        ? accent.withValues(alpha: 0.55)
-                        : Colors.transparent),
+                          ? accent.withValues(alpha: 0.55)
+                          : Colors.transparent),
                 width: isCurrentlySpoken ? 1.5 : 1.0,
               ),
             ),
@@ -89,8 +90,9 @@ class XraySentenceStrip extends StatelessWidget {
                   tok.surface,
                   style: TextStyle(
                     fontSize: 15.5,
-                    fontWeight:
-                        isCurrentlySpoken || isAnnotated ? FontWeight.w700 : FontWeight.w500,
+                    fontWeight: isCurrentlySpoken || isAnnotated
+                        ? FontWeight.w700
+                        : FontWeight.w500,
                     color: isCurrentlySpoken
                         ? (isDark ? Colors.white : AuraColors.auraTealDeep)
                         : Theme.of(context).colorScheme.onSurface,
@@ -103,11 +105,7 @@ class XraySentenceStrip extends StatelessWidget {
       );
     }
 
-    return Wrap(
-      spacing: 4,
-      runSpacing: 6,
-      children: tokenWidgets,
-    );
+    return Wrap(spacing: 4, runSpacing: 6, children: tokenWidgets);
   }
 }
 
@@ -149,12 +147,17 @@ class ProsodicChunkBar extends StatelessWidget {
                 onTap: () => onChunkTap(chunks[i]),
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: palette[i % palette.length].withValues(alpha: 0.13),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: palette[i % palette.length].withValues(alpha: 0.45),
+                      color: palette[i % palette.length].withValues(
+                        alpha: 0.45,
+                      ),
                     ),
                   ),
                   child: Row(

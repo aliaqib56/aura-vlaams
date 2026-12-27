@@ -50,232 +50,266 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
 
     return Column(
       children: [
-        // Context Pills (big easy taps for seniors & learners)
-        if (!keyboardOpen)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: SizedBox(
-              height: 44,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  for (final entry in const [
-                    ('vrij', 'Vrij praten'),
-                    ('markt', 'De Markt'),
-                    ('ziekenhuis', 'Ziekenhuis'),
-                    ('apotheek', 'Apotheek'),
-                    ('bakker', 'Bakker'),
-                    ('werk', 'Gemeente'),
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(
-                          entry.$2,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        selected: c.activeContext == entry.$1,
-                        onSelected: (_) => c.setContext(entry.$1),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-
-        // Siri / Gemini Live Voice Hero Card
-        if (!keyboardOpen)
-          Container(
-            margin: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: isDark ? AuraColors.surfaceDark : AuraColors.surfaceLight,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: (c.isListening || c.isWhisperCapture)
-                    ? AuraColors.skyCyan
-                    : (c.isSpeaking
-                        ? AuraColors.flandersGold
-                        : AuraColors.auraTeal.withValues(alpha: 0.45)),
-                width: 1.6,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AuraColors.auraTeal.withValues(alpha: isDark ? 0.12 : 0.08),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    AuraAcousticOrb(
-                      state: c.orbState,
-                      energy: c.micEnergy,
-                      onTap: c.onOrbTapped,
-                      size: 92,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            c.orbCaption,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              height: 1.25,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          if (c.partialTranscript.isNotEmpty)
-                            Text(
-                              '"${c.partialTranscript}"',
+        Expanded(
+          child: ListView(
+            controller: _scrollCtrl,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            children: [
+              // Context Pills (compact single row with smooth horizontal scroll)
+              if (!keyboardOpen) ...[
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final entry in const [
+                        ('vrij', 'Vrij praten'),
+                        ('markt', 'De Markt'),
+                        ('ziekenhuis', 'Ziekenhuis'),
+                        ('apotheek', 'Apotheek'),
+                        ('bakker', 'Bakker'),
+                        ('werk', 'Gemeente'),
+                      ])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(
+                              entry.$2,
                               style: const TextStyle(
-                                color: AuraColors.skyCyan,
-                                fontStyle: FontStyle.italic,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            )
-                          else if (c.voiceErrorBanner.isNotEmpty)
-                            Text(
-                              c.voiceErrorBanner,
-                              style: const TextStyle(
-                                color: AuraColors.flandersGoldDeep,
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
                               ),
-                            )
-                          else
-                            Text(
-                              'Praat rechtstreeks Nederlands — AURA antwoordt luidop (geen API nodig).',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(fontSize: 13.5),
                             ),
-                        ],
-                      ),
-                    ),
-                  ],
+                            selected: c.activeContext == entry.$1,
+                            onSelected: (_) => c.setContext(entry.$1),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 10),
+
+                // Siri / Gemini Live Voice Hero Card
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? AuraColors.surfaceDark
+                        : AuraColors.surfaceLight,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      color: (c.isListening || c.isWhisperCapture)
+                          ? AuraColors.skyCyan
+                          : (c.isSpeaking
+                                ? AuraColors.flandersGold
+                                : AuraColors.auraTeal.withValues(alpha: 0.45)),
+                      width: 1.6,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AuraColors.auraTeal.withValues(
+                          alpha: isDark ? 0.12 : 0.08,
+                        ),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          AuraAcousticOrb(
+                            state: c.orbState,
+                            energy: c.micEnergy,
+                            onTap: c.onOrbTapped,
+                            size: 84,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  c.orbCaption,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    height: 1.25,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                if (c.partialTranscript.isNotEmpty)
+                                  Text(
+                                    '"${c.partialTranscript}"',
+                                    style: const TextStyle(
+                                      color: AuraColors.skyCyan,
+                                      fontStyle: FontStyle.italic,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  )
+                                else if (c.voiceErrorBanner.isNotEmpty)
+                                  Text(
+                                    c.voiceErrorBanner,
+                                    style: const TextStyle(
+                                      color: AuraColors.flandersGoldDeep,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  )
+                                else
+                                  Text(
+                                    'Praat rechtstreeks Nederlands — AURA antwoordt luidop (geen API nodig).',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(fontSize: 13.5),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(150, 48),
+                              backgroundColor:
+                                  (c.isListening || c.isWhisperCapture)
+                                  ? AuraColors.softCoral
+                                  : AuraColors.auraTealDeep,
+                              foregroundColor: Colors.white,
+                            ),
+                            onPressed: c.onOrbTapped,
+                            icon: Icon(
+                              (c.isListening || c.isWhisperCapture)
+                                  ? Icons.stop_rounded
+                                  : (c.isSpeaking
+                                        ? Icons.hearing_rounded
+                                        : Icons.mic_rounded),
+                            ),
+                            label: Text(
+                              (c.isListening || c.isWhisperCapture)
+                                  ? 'STOP'
+                                  : (c.isSpeaking ? 'ONDERBREEK' : 'SPREEK NU'),
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          FilterChip(
+                            selected: c.continuousVoiceMode,
+                            onSelected: (_) => c.toggleContinuousVoiceMode(),
+                            label: const Text(
+                              'Doorlopend (Siri)',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+
+                // Easy Starter Prompts (wrapped so all prompts are visible & clickable)
                 Wrap(
                   spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: 6,
                   children: [
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(156, 48),
-                        backgroundColor: (c.isListening || c.isWhisperCapture)
-                            ? AuraColors.softCoral
-                            : AuraColors.auraTealDeep,
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: c.onOrbTapped,
-                      icon: Icon(
-                        (c.isListening || c.isWhisperCapture)
-                            ? Icons.stop_rounded
-                            : (c.isSpeaking
-                                ? Icons.hearing_rounded
-                                : Icons.mic_rounded),
-                      ),
-                      label: Text(
-                        (c.isListening || c.isWhisperCapture)
-                            ? 'STOP'
-                            : (c.isSpeaking ? 'ONDERBREEK' : 'SPREEK NU'),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                    for (final q in const [
+                      'Wat betekent goesting?',
+                      'Hallo AURA, oefen met mij op de markt',
+                      'Ik heb buikpijn bij de dokter',
+                      'Leg uit: wa doedegij?',
+                    ])
+                      ActionChip(
+                        label: Text(
+                          q,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
+                        onPressed: () {
+                          c.sendUserMessage(q);
+                          Future.delayed(const Duration(milliseconds: 140), () {
+                            if (_scrollCtrl.hasClients) {
+                              _scrollCtrl.animateTo(
+                                _scrollCtrl.position.maxScrollExtent,
+                                duration: const Duration(milliseconds: 260),
+                                curve: Curves.easeOut,
+                              );
+                            }
+                          });
+                        },
                       ),
-                    ),
-                    FilterChip(
-                      selected: c.continuousVoiceMode,
-                      onSelected: (_) => c.toggleContinuousVoiceMode(),
-                      label: const Text(
-                        'Doorlopend (Siri)',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-                      ),
-                    ),
                   ],
                 ),
+                const SizedBox(height: 8),
               ],
-            ),
-          ),
 
-        // Large Readable Conversation Bubbles
-        Expanded(
-          child: ListView.builder(
-            controller: _scrollCtrl,
-            padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
-            itemCount: c.messages.length,
-            itemBuilder: (context, idx) {
-              final msg = c.messages[idx];
-              return _ChatTurnCard(
-                turn: msg,
-                controller: c,
-                isDark: isDark,
-                onInspectToken: (tok) => _showTokenModal(context, tok),
-              );
-            },
-          ),
-        ),
-
-        // Easy Starter Prompts
-        SizedBox(
-          height: 42,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            children: [
-              for (final q in const [
-                'Hallo AURA, oefen met mij op de markt',
-                'Wat betekent goesting?',
-                'Ik heb buikpijn bij de dokter',
-                'Leg uit: wa doedegij?',
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ActionChip(
-                    label: Text(
-                      q,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                    ),
-                    onPressed: () => c.sendUserMessage(q),
-                  ),
+              // Large Readable Conversation Bubbles
+              for (final msg in c.messages)
+                _ChatTurnCard(
+                  turn: msg,
+                  controller: c,
+                  isDark: isDark,
+                  onInspectToken: (tok) => _showTokenModal(context, tok),
                 ),
             ],
           ),
         ),
 
-        // Big Typing & Send Dock
+        // Big Typing, Quick-Mic & Send Dock (always reachable even scrolled down)
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
           child: Row(
             children: [
+              IconButton.filledTonal(
+                tooltip: 'Spreek rechtstreeks',
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  backgroundColor: (c.isListening || c.isWhisperCapture)
+                      ? AuraColors.softCoral
+                      : AuraColors.auraTeal.withValues(alpha: 0.18),
+                  foregroundColor: (c.isListening || c.isWhisperCapture)
+                      ? Colors.white
+                      : AuraColors.auraTealDeep,
+                ),
+                onPressed: c.onOrbTapped,
+                icon: Icon(
+                  (c.isListening || c.isWhisperCapture)
+                      ? Icons.stop_rounded
+                      : Icons.mic_rounded,
+                ),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: TextField(
                   controller: _textCtrl,
                   onSubmitted: (_) => _sendInput(),
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: 15.5),
                   decoration: InputDecoration(
                     hintText: 'Typ of stel uw vraag in Nederlands...',
                     filled: true,
-                    fillColor: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
+                    fillColor: isDark
+                        ? AuraColors.cardDark
+                        : AuraColors.surfaceLight,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
+                      horizontal: 14,
+                      vertical: 12,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(24),
@@ -286,13 +320,13 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
               const SizedBox(width: 8),
               FilledButton(
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(56, 52),
+                  minimumSize: const Size(52, 48),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
                 onPressed: _sendInput,
-                child: const Icon(Icons.send_rounded, size: 24),
+                child: const Icon(Icons.send_rounded, size: 22),
               ),
             ],
           ),
@@ -314,7 +348,10 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
             children: [
               Text(
                 tok.surface,
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 8),
               if (tok.standardEquivalent.isNotEmpty)
@@ -348,7 +385,10 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
                   onPressed: () {
                     Navigator.pop(ctx);
-                    widget.controller.speakText(tok.surface, overrideRate: 0.72);
+                    widget.controller.speakText(
+                      tok.surface,
+                      overrideRate: 0.72,
+                    );
                   },
                   icon: const Icon(Icons.volume_up_rounded),
                   label: const Text(
@@ -390,7 +430,9 @@ class _ChatTurnCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: AuraColors.auraTeal.withValues(alpha: isDark ? 0.24 : 0.16),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AuraColors.auraTeal.withValues(alpha: 0.55)),
+            border: Border.all(
+              color: AuraColors.auraTeal.withValues(alpha: 0.55),
+            ),
           ),
           child: Text(
             turn.text,
@@ -419,7 +461,11 @@ class _ChatTurnCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.waves_rounded, size: 18, color: AuraColors.auraTealDeep),
+              const Icon(
+                Icons.waves_rounded,
+                size: 18,
+                color: AuraColors.auraTealDeep,
+              ),
               const SizedBox(width: 6),
               const Expanded(
                 child: Text(
@@ -434,11 +480,18 @@ class _ChatTurnCard extends StatelessWidget {
               FilledButton.tonalIcon(
                 style: FilledButton.styleFrom(
                   visualDensity: VisualDensity.compact,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                 ),
-                onPressed: () => controller.speakText(turn.text, messageId: turn.id),
+                onPressed: () =>
+                    controller.speakText(turn.text, messageId: turn.id),
                 icon: const Icon(Icons.volume_up_rounded, size: 18),
-                label: const Text('Luister', style: TextStyle(fontWeight: FontWeight.w800)),
+                label: const Text(
+                  'Luister',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
               ),
             ],
           ),
@@ -446,7 +499,9 @@ class _ChatTurnCard extends StatelessWidget {
           if (decoded != null)
             XraySentenceStrip(
               decoded: decoded,
-              highlightStart: isHighlightingThis ? controller.highlightStart : -1,
+              highlightStart: isHighlightingThis
+                  ? controller.highlightStart
+                  : -1,
               highlightEnd: isHighlightingThis ? controller.highlightEnd : -1,
               showXrayBadges: controller.showXrayOverlay,
               onTokenTap: onInspectToken,
@@ -460,14 +515,13 @@ class _ChatTurnCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               turn.englishHint!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14.5,
-                    fontStyle: FontStyle.italic,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontSize: 14.5, fontStyle: FontStyle.italic),
             ),
           ],
 
-          if (turn.naturalUpgrade != null && turn.naturalUpgrade!.isNotEmpty) ...[
+          if (turn.naturalUpgrade != null &&
+              turn.naturalUpgrade!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -503,7 +557,10 @@ class _ChatTurnCard extends StatelessWidget {
                   icon: const Icon(Icons.slow_motion_video_rounded, size: 18),
                   label: const Text(
                     'Traag (0.72x)',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 OutlinedButton.icon(
@@ -515,20 +572,30 @@ class _ChatTurnCard extends StatelessWidget {
                   icon: const Icon(Icons.translate_rounded, size: 18),
                   label: const Text(
                     'Duidelijk NL',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 TextButton.icon(
                   onPressed: controller.markUnderstoodQuickly,
-                  icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
+                  icon: const Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 18,
+                  ),
                   label: const Text(
                     'Verstaan!',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ],
             ),
-            if (controller.showXrayOverlay && decoded.prosodicChunks.length > 1) ...[
+            if (controller.showXrayOverlay &&
+                decoded.prosodicChunks.length > 1) ...[
               const SizedBox(height: 10),
               ProsodicChunkBar(
                 chunks: decoded.prosodicChunks,
