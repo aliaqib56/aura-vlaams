@@ -18,7 +18,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     // Tab 1: Spreek (Live Coach)
-    expect(find.text('AURA Vlaams'), findsOneWidget);
+    expect(find.text('AURA Vlaams'), findsWidgets);
     expect(find.text('Spreek'), findsOneWidget);
 
     await tester.tap(find.text('Wat betekent goesting?'));

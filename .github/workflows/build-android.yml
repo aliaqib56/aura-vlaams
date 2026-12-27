@@ -33,10 +33,11 @@ jobs:
             mkdir -p /tmp/aura_backup/kotlin /tmp/aura_backup/res
             cp android/app/src/main/AndroidManifest.xml /tmp/aura_backup/AndroidManifest.xml
             cp analysis_options.yaml /tmp/aura_backup/analysis_options.yaml
+            cp test/widget_test.dart /tmp/aura_backup/widget_test.dart
             cp -r android/app/src/main/res/* /tmp/aura_backup/res/
             cp -r android/app/src/main/kotlin/* /tmp/aura_backup/kotlin/
             flutter create --platforms=android --org com.auravlaams.app --project-name aura_vlaams .
-            rm -f test/widget_test.dart
+            cp /tmp/aura_backup/widget_test.dart test/widget_test.dart
             cp /tmp/aura_backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
             cp /tmp/aura_backup/analysis_options.yaml analysis_options.yaml
             mkdir -p android/app/src/main/res android/app/src/main/kotlin
