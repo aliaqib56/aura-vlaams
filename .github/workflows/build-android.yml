@@ -68,7 +68,9 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aura-release.p12"
+            KEYSTORE_PASS=$(printf '%s' "$KEYSTORE_PASS" | tr -d '\r\n')
+            export KEYSTORE_PASS
+            printf '%s' "$KEYSTORE_B64" | tr -d '\r\n[:space:]' | base64 -d > "$RUNNER_TEMP/aura-release.p12"
             ALIAS=$(keytool -list -keystore "$RUNNER_TEMP/aura-release.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASS" | awk -F, '/PrivateKeyEntry/{print $1; exit}')
             if [ -z "$ALIAS" ]; then
               echo "Could not resolve PrivateKeyEntry alias inside PKCS12 keystore"
