@@ -1,0 +1,102 @@
+name: Build Verified AURA Vlaams Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android Gradle wrapper preserving custom Kotlin & res
+        run: |
+          if [ ! -f android/gradlew ]; then
+            mkdir -p /tmp/aura_backup/kotlin /tmp/aura_backup/res
+            cp android/app/src/main/AndroidManifest.xml /tmp/aura_backup/AndroidManifest.xml
+            cp analysis_options.yaml /tmp/aura_backup/analysis_options.yaml
+            cp -r android/app/src/main/res/* /tmp/aura_backup/res/
+            cp -r android/app/src/main/kotlin/* /tmp/aura_backup/kotlin/
+            flutter create --platforms=android --org com.auravlaams.app --project-name aura_vlaams .
+            rm -f test/widget_test.dart
+            cp /tmp/aura_backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+            cp /tmp/aura_backup/analysis_options.yaml analysis_options.yaml
+            mkdir -p android/app/src/main/res android/app/src/main/kotlin
+            cp -r /tmp/aura_backup/res/* android/app/src/main/res/
+            cp -r /tmp/aura_backup/kotlin/* android/app/src/main/kotlin/
+            if [ -f android/app/build.gradle.kts ]; then
+              sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts || true
+            elif [ -f android/app/build.gradle ]; then
+              sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle || true
+              sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle || true
+            fi
+          fi
+
+      - name: Resolve dependencies & run static analyzer
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+
+      - name: Run full unit & widget test suite
+        run: flutter test --reporter expanded
+
+      - name: Build release APK
+        run: flutter build apk --release --target-platform android-arm64,android-arm
+
+      - name: Sign & verify release APK if keystore secrets exist
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aura-release.p12"
+            ALIAS=$(keytool -list -keystore "$RUNNER_TEMP/aura-release.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASS" | awk -F, '/PrivateKeyEntry/{print $1; exit}')
+            SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+            BT_DIR=$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n1)
+            cp build/app/outputs/flutter-apk/app-release.apk /tmp/raw-release.apk
+            zip -d /tmp/raw-release.apk "META-INF/*.SF" "META-INF/*.RSA" "META-INF/*.DSA" "META-INF/*.EC" "META-INF/MANIFEST.MF" || true
+            "$BT_DIR/zipalign" -p -f 4 /tmp/raw-release.apk /tmp/aligned-release.apk
+            "$BT_DIR/apksigner" sign \
+              --ks "$RUNNER_TEMP/aura-release.p12" \
+              --ks-type PKCS12 \
+              --ks-pass "env:KEYSTORE_PASS" \
+              --ks-key-alias "$ALIAS" \
+              --key-pass "env:KEYSTORE_PASS" \
+              --out AURA-Vlaams-release.apk \
+              /tmp/aligned-release.apk
+            "$BT_DIR/apksigner" verify --verbose --print-certs AURA-Vlaams-release.apk
+            rm -f "$RUNNER_TEMP/aura-release.p12" /tmp/raw-release.apk /tmp/aligned-release.apk
+          else
+            cp build/app/outputs/flutter-apk/app-release.apk AURA-Vlaams-release.apk
+          fi
+
+      - name: Generate SHA-256 integrity checksum
+        run: |
+          sha256sum AURA-Vlaams-release.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload APK and Checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURA-Vlaams-Android-APK
+          path: |
+            AURA-Vlaams-release.apk
+            SHA256SUMS.txt

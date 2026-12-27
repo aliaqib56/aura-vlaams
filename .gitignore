@@ -1,0 +1,12 @@
+.DS_Store
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+release/*.apk
+!release/SHA256SUMS.txt
+*.iml
+android/.gradle/
+android/local.properties
+android/app/build/
