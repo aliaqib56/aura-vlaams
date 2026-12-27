@@ -88,14 +88,14 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                 ),
                 const SizedBox(height: 10),
 
-                // Siri / Gemini Live Voice Hero Card
+                // Siri / Gemini Live Voice Hero Card (compact so prompts & welcome fit above fold)
                 Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: isDark
                         ? AuraColors.surfaceDark
                         : AuraColors.surfaceLight,
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(22),
                     border: Border.all(
                       color: (c.isListening || c.isWhisperCapture)
                           ? AuraColors.skyCyan
@@ -109,8 +109,8 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                         color: AuraColors.auraTeal.withValues(
                           alpha: isDark ? 0.12 : 0.08,
                         ),
-                        blurRadius: 14,
-                        offset: const Offset(0, 4),
+                        blurRadius: 12,
+                        offset: const Offset(0, 3),
                       ),
                     ],
                   ),
@@ -123,9 +123,9 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                             state: c.orbState,
                             energy: c.micEnergy,
                             onTap: c.onOrbTapped,
-                            size: 84,
+                            size: 68,
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,19 +133,19 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                                 Text(
                                   c.orbCaption,
                                   style: const TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 15.5,
                                     fontWeight: FontWeight.w800,
-                                    height: 1.25,
+                                    height: 1.2,
                                   ),
                                 ),
-                                const SizedBox(height: 6),
+                                const SizedBox(height: 4),
                                 if (c.partialTranscript.isNotEmpty)
                                   Text(
                                     '"${c.partialTranscript}"',
                                     style: const TextStyle(
                                       color: AuraColors.skyCyan,
                                       fontStyle: FontStyle.italic,
-                                      fontSize: 15,
+                                      fontSize: 14.5,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   )
@@ -154,62 +154,66 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
                                     c.voiceErrorBanner,
                                     style: const TextStyle(
                                       color: AuraColors.flandersGoldDeep,
-                                      fontSize: 13.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   )
                                 else
                                   Text(
-                                    'Praat rechtstreeks Nederlands — AURA antwoordt luidop (geen API nodig).',
+                                    'Spreek Nederlands — AURA antwoordt direct luidop.',
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
-                                        ?.copyWith(fontSize: 13.5),
+                                        ?.copyWith(fontSize: 13, height: 1.25),
                                   ),
                               ],
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      const SizedBox(height: 8),
+                      Row(
                         children: [
-                          FilledButton.icon(
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size(150, 48),
-                              backgroundColor:
+                          Expanded(
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 44),
+                                backgroundColor:
+                                    (c.isListening || c.isWhisperCapture)
+                                    ? AuraColors.softCoral
+                                    : AuraColors.auraTealDeep,
+                                foregroundColor: Colors.white,
+                              ),
+                              onPressed: c.onOrbTapped,
+                              icon: Icon(
+                                (c.isListening || c.isWhisperCapture)
+                                    ? Icons.stop_rounded
+                                    : (c.isSpeaking
+                                          ? Icons.hearing_rounded
+                                          : Icons.mic_rounded),
+                              ),
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
                                   (c.isListening || c.isWhisperCapture)
-                                  ? AuraColors.softCoral
-                                  : AuraColors.auraTealDeep,
-                              foregroundColor: Colors.white,
-                            ),
-                            onPressed: c.onOrbTapped,
-                            icon: Icon(
-                              (c.isListening || c.isWhisperCapture)
-                                  ? Icons.stop_rounded
-                                  : (c.isSpeaking
-                                        ? Icons.hearing_rounded
-                                        : Icons.mic_rounded),
-                            ),
-                            label: Text(
-                              (c.isListening || c.isWhisperCapture)
-                                  ? 'STOP'
-                                  : (c.isSpeaking ? 'ONDERBREEK' : 'SPREEK NU'),
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
+                                      ? 'STOP'
+                                      : (c.isSpeaking
+                                            ? 'ONDERBREEK'
+                                            : 'SPREEK NU'),
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
+                          const SizedBox(width: 8),
                           FilterChip(
                             selected: c.continuousVoiceMode,
                             onSelected: (_) => c.toggleContinuousVoiceMode(),
                             label: const Text(
-                              'Doorlopend (Siri)',
+                              'Doorlopend',
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,

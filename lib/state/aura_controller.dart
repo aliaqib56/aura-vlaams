@@ -382,7 +382,7 @@ class AuraController extends ChangeNotifier {
     if (isWhisperCapture)
       return 'Ik luister (Whisper NL) • Tik als ge klaar zijt';
     if (isListening) return 'Ik luister... Spreek Nederlands!';
-    return 'Tik op de microfoon om te praten met AURA';
+    return 'Tik & spreek Nederlands';
   }
 
   Future<void> onOrbTapped({bool fromAutoContinue = false}) async {
