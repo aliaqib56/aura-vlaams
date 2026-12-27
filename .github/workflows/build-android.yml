@@ -62,7 +62,7 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release --target-platform android-arm64,android-arm
 
-      - name: Sign & verify release APK if keystore secrets exist
+      - name: Sign & verify release APK with permanent keystore
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -70,6 +70,10 @@ jobs:
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aura-release.p12"
             ALIAS=$(keytool -list -keystore "$RUNNER_TEMP/aura-release.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASS" | awk -F, '/PrivateKeyEntry/{print $1; exit}')
+            if [ -z "$ALIAS" ]; then
+              echo "Could not resolve PrivateKeyEntry alias inside PKCS12 keystore"
+              exit 1
+            fi
             SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
             BT_DIR=$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n1)
             cp build/app/outputs/flutter-apk/app-release.apk /tmp/raw-release.apk
@@ -86,7 +90,8 @@ jobs:
             "$BT_DIR/apksigner" verify --verbose --print-certs AURA-Vlaams-release.apk
             rm -f "$RUNNER_TEMP/aura-release.p12" /tmp/raw-release.apk /tmp/aligned-release.apk
           else
-            cp build/app/outputs/flutter-apk/app-release.apk AURA-Vlaams-release.apk
+            echo "Release keystore secrets missing; failing release build."
+            exit 1
           fi
 
       - name: Generate SHA-256 integrity checksum
