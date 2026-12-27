@@ -113,12 +113,16 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                       ),
                     ),
                   ),
-                  const Spacer(),
-                  Text(
-                    cardState == null
-                        ? 'Nieuwe luisterkaart'
-                        : 'FSRS S=${cardState.stability.toStringAsFixed(1)}d • ${cardState.reps}x',
-                    style: Theme.of(context).textTheme.labelMedium,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      cardState == null
+                          ? 'Nieuwe luisterkaart'
+                          : 'FSRS S=${cardState.stability.toStringAsFixed(1)}d • ${cardState.reps}x',
+                      textAlign: TextAlign.end,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
                   ),
                 ],
               ),
@@ -337,18 +341,22 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        rule.spokenForm,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: AuraColors.flandersGold,
+                      Flexible(
+                        child: Text(
+                          rule.spokenForm,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                            color: AuraColors.flandersGold,
+                          ),
                         ),
                       ),
                       const Text('  →  '),
                       Expanded(
                         child: Text(
                           rule.standardDutch,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -426,18 +434,22 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
                     children: [
                       Row(
                         children: [
-                          Text(
-                            b.vlaams,
-                            style: const TextStyle(
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w800,
-                              color: AuraColors.auraTeal,
+                          Flexible(
+                            child: Text(
+                              b.vlaams,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.w800,
+                                color: AuraColors.auraTeal,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               'NL: ${b.nederlands} • ${b.english}',
+                              overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.labelMedium,
                             ),
                           ),
