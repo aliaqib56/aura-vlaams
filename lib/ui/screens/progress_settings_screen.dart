@@ -77,11 +77,13 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
             children: [
               Row(
                 children: [
-                  const Text(
-                    'Belgisch Luisterprofiel (FSRS + Scènes)',
-                    style: TextStyle(fontWeight: FontWeight.w800),
+                  const Expanded(
+                    child: Text(
+                      'Belgisch Luisterprofiel (FSRS + Scènes)',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   Text(
                     '${c.totalTurnsPracticed} beurten',
                     style: const TextStyle(
@@ -197,14 +199,31 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 10),
-              SegmentedButton<int>(
-                segments: const [
-                  ButtonSegment(value: 0, label: Text('Klaar NL')),
-                  ButtonSegment(value: 1, label: Text('Licht Vlaams')),
-                  ButtonSegment(value: 2, label: Text('Tussentaal')),
-                ],
-                selected: {c.tussentaalLevel},
-                onSelectionChanged: (s) => c.setTussentaalLevel(s.first),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  style: const ButtonStyle(
+                    visualDensity: VisualDensity.compact,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  segments: const [
+                    ButtonSegment(
+                      value: 0,
+                      label: Text('Klaar NL', style: TextStyle(fontSize: 12)),
+                    ),
+                    ButtonSegment(
+                      value: 1,
+                      label: Text('Licht Vlaams', style: TextStyle(fontSize: 12)),
+                    ),
+                    ButtonSegment(
+                      value: 2,
+                      label: Text('Tussentaal', style: TextStyle(fontSize: 12)),
+                    ),
+                  ],
+                  selected: {c.tussentaalLevel},
+                  onSelectionChanged: (s) => c.setTussentaalLevel(s.first),
+                ),
               ),
               const SizedBox(height: 14),
               Row(

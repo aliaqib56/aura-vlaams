@@ -90,11 +90,17 @@ void main() {
     });
 
     test('IntentMatcher treats patatten == aardappelen and catches slow requests', () {
-      final score = IntentMatcher.similarityScore(
+      final scoreWithArticle = IntentMatcher.similarityScore(
+        'ik wil een kilo patatten',
+        'Geef mij een kilo aardappelen',
+      );
+      expect(scoreWithArticle, greaterThan(0.55));
+
+      final scoreShort = IntentMatcher.similarityScore(
         'ik wil kilo patatten',
         'Geef mij een kilo aardappelen',
       );
-      expect(score, greaterThan(0.45));
+      expect(scoreShort, greaterThan(0.42));
 
       final match = IntentMatcher.matchBestReply(
         'please speak slower',

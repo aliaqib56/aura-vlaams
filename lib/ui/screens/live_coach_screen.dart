@@ -52,25 +52,36 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
       children: [
         // Top Status & Adaptive Vlaams Controls
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          padding: const EdgeInsets.fromLTRB(16, 10, 12, 6),
           child: Row(
             children: [
-              _StatusPill(
-                label: c.capabilities.hasBelgianVoice
-                    ? 'nl-BE Stem Actief'
-                    : (c.geminiApiKey.isNotEmpty ? 'Gemini AI Klaar' : 'Offline Vlaams Coach'),
-                color: c.capabilities.hasBelgianVoice || c.geminiApiKey.isNotEmpty
-                    ? AuraColors.auraTeal
-                    : AuraColors.flandersGold,
+              Expanded(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    _StatusPill(
+                      label: c.capabilities.hasBelgianVoice
+                          ? 'nl-BE Stem Actief'
+                          : (c.geminiApiKey.isNotEmpty
+                              ? 'Gemini AI Klaar'
+                              : 'Offline Vlaams Coach'),
+                      color: c.capabilities.hasBelgianVoice ||
+                              c.geminiApiKey.isNotEmpty
+                          ? AuraColors.auraTeal
+                          : AuraColors.flandersGold,
+                    ),
+                    _StatusPill(
+                      label:
+                          '${c.speechRate.toStringAsFixed(2)}x • ${_registerLabel(c.tussentaalLevel)}',
+                      color: AuraColors.skyCyan,
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(width: 8),
-              _StatusPill(
-                label: '${c.speechRate.toStringAsFixed(2)}x • ${_registerLabel(c.tussentaalLevel)}',
-                color: AuraColors.skyCyan,
-              ),
-              const Spacer(),
               IconButton(
                 tooltip: 'X-Ray Reducties tonen',
+                visualDensity: VisualDensity.compact,
                 onPressed: c.toggleXrayOverlay,
                 icon: Icon(
                   Icons.auto_fix_high_rounded,
@@ -79,6 +90,7 @@ class _LiveCoachScreenState extends State<LiveCoachScreen> {
               ),
               IconButton(
                 tooltip: 'Engelse hulp tonen',
+                visualDensity: VisualDensity.compact,
                 onPressed: c.toggleEnglishHints,
                 icon: Icon(
                   Icons.translate_rounded,

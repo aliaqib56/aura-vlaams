@@ -33,14 +33,31 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: SegmentedButton<int>(
-            segments: const [
-              ButtonSegment(value: 0, label: Text('FSRS Quiz'), icon: Icon(Icons.hearing_rounded)),
-              ButtonSegment(value: 1, label: Text('Tussentaal'), icon: Icon(Icons.graphic_eq_rounded)),
-              ButtonSegment(value: 2, label: Text('Vlaams ↔ NL'), icon: Icon(Icons.book_rounded)),
-            ],
-            selected: {_subTab},
-            onSelectionChanged: (s) => setState(() => _subTab = s.first),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<int>(
+              showSelectedIcon: false,
+              style: const ButtonStyle(
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              segments: const [
+                ButtonSegment(
+                  value: 0,
+                  label: Text('FSRS Quiz', style: TextStyle(fontSize: 12)),
+                ),
+                ButtonSegment(
+                  value: 1,
+                  label: Text('Tussentaal', style: TextStyle(fontSize: 12)),
+                ),
+                ButtonSegment(
+                  value: 2,
+                  label: Text('Vlaams ↔ NL', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+              selected: {_subTab},
+              onSelectionChanged: (s) => setState(() => _subTab = s.first),
+            ),
           ),
         ),
         Expanded(
@@ -266,22 +283,19 @@ class _ListeningLabScreenState extends State<ListeningLabScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
           children: [
-            Expanded(
-              child: ChoiceChip(
-                label: const Text('Zachte Vlaamse G'),
-                selected: _showFlemishDiagram,
-                onSelected: (_) => setState(() => _showFlemishDiagram = true),
-              ),
+            ChoiceChip(
+              label: const Text('Zachte Vlaamse G'),
+              selected: _showFlemishDiagram,
+              onSelected: (_) => setState(() => _showFlemishDiagram = true),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: ChoiceChip(
-                label: const Text('Harde Hollandse G'),
-                selected: !_showFlemishDiagram,
-                onSelected: (_) => setState(() => _showFlemishDiagram = false),
-              ),
+            ChoiceChip(
+              label: const Text('Harde Hollandse G'),
+              selected: !_showFlemishDiagram,
+              onSelected: (_) => setState(() => _showFlemishDiagram = false),
             ),
           ],
         ),
