@@ -1,45 +1,27 @@
-# AURA Vlaams — Belgian Dutch (`nl-BE`) Live Voice & Comprehension Coach
+# AURA Vlaams v2.0 — Belgian Dutch (`nl-BE`) Siri-Style Voice Coach & Duolingo Path
 
-Built specifically for learners in **Flanders (Belgium)** who can already speak a little Dutch, yet struggle to understand fast, colloquial **Vlaams / Tussentaal** in real-life places like the **market (*de markt*)**, **hospital (*het ziekenhuis*)**, **pharmacy (*de apotheek*)**, **bakery (*de bakker*)**, **municipality (*de gemeente*)**, and **trains/buses (*NMBS / De Lijn*)**.
-
----
-
-## Download Verified Signed Android APK
-Anyone can download and install the release-signed Android APK directly from the **[Releases](https://github.com/aliaqib56/aura-vlaams/releases)** page:
-
-1. Download **`AURA-Vlaams-release.apk`** and **`SHA256SUMS.txt`** from the latest Release.
-2. *(Optional integrity check in PowerShell / Linux)*:
-   ```powershell
-   Get-FileHash .\AURA-Vlaams-release.apk -Algorithm SHA256
-   ```
-   Confirm the hash matches `SHA256SUMS.txt`.
-3. Install on Android (enable *Install unknown apps* for your file manager during installation, then turn it back off).
-4. Inside **AURA Vlaams → Aura**, tap **Android nl-BE Stem Instellen** if your phone does not already have the free *Nederlands (België)* voice pack downloaded.
+Built specifically for learners of all ages (including **70+ high-readability support**) in **Flanders (Belgium)** who speak a little Dutch and want to understand spoken **Vlaams / Tussentaal** effortlessly in markets, hospitals, pharmacies, bakeries, municipalities, and everyday life.
 
 ---
 
-## Why Existing Apps Fail in Flanders
-- **Duolingo, Babbel, Busuu, Memrise, Pimsleur:** Default to **Northern (Netherlands) Dutch** audio — faster cadence, hard throat *G*, and NL words (*aardappelen, pinnen, tasje, recept, zorgverzekering*) that leave learners lost in Antwerp, Ghent, or Leuven.
-- **Drops:** Isolated noun flashcards with no listening comprehension or dialogue flow.
-- **NedBox (KU Leuven):** Excellent authentic VRT clips, but passive — no live speaking agent, no instant *Tussentaal* X-Ray decoder, and no spaced-repetition listening loop.
-- **Talkpal / Langua:** General AI chat without a Belgian *Tussentaal ↔ Standaardnederlands* decoder or visual situational scene boards.
+## Download Self-Contained Signed Android APK (~240+ MB)
+Download **`AURA-Vlaams-release.apk`** directly from **[Releases](https://github.com/aliaqib56/aura-vlaams/releases)**!
 
-## Key Features & Algorithms
-1. **Dual-Mode Belgian Voice Agent (`nl-BE` + Optional Gemini Live):**
-   - **Offline-Ready Immediately:** Native Android `TextToSpeech` (`nl-BE` preference + live word-by-word `onRangeStart` highlighting), `SpeechRecognizer` (`nl-BE`), and an intelligent built-in Flemish Q&A and roleplay coach (`OfflineVlaamsAgent`).
-   - **Optional Gemini AI & Live Audio Studio:** Enter your own Gemini API key locally on-device to unlock unlimited free discussions (`gemini-2.5-flash`) and real-time bidirectional PCM audio streaming (**Gemini Live API `BidiGenerateContent` WebSocket** with hardware `AcousticEchoCanceler` and barge-in interruption).
-2. **4 Comprehension Algorithms (`lib/core/algorithms/`):**
-   - **FSRS-5 Listening Memory Scheduler (`FsrsEngine`):** Schedules acoustic listening chunks at 90% target retrievability using stability, difficulty, and forgetting-curve modeling.
-   - **Tussentaal Acoustic X-Ray Decoder (`TussentaalDecoder`):** Detects and expands spoken Belgian contractions (*wa doedegij → wat doe jij*, *'t is → het is*, *hebde → heb jij*, *ne/nen*, *sebiet*) and segments sentences into prosodic breath groups.
-   - **Vandergrift Adaptive Scaffolding (`ScaffoldingEngine`):** Dynamically calibrates speed (`0.68x`–`1.10x`) and *Tussentaal* register (`Klaar / Licht Vlaams / Echt Vlaams`), plus **3-Step Acoustic Zoom**.
-   - **Phonetically Forgiving Intent Matcher (`IntentMatcher`):** Recognizes beginner/broken Dutch and Belgian equivalents (*patatten ↔ aardappelen*).
-3. **Visual Scene Boards & Sound Lab (`lib/ui/widgets/`):**
-   - Interactive custom vector boards for Market produce/scales/Bancontact, Hospital anatomical symptom map & mutualiteit sticker, Pharmacy eID/fridge, Bakery, Municipality, and NMBS/De Lijn.
-   - Soft Flemish *G* vs. Harsh Northern *G* airflow diagram and 6-axis Belgian comprehension mastery radar.
+Every APK comes pre-bundled with:
+- **Zero-Key Online Dutch Voice Agent:** Talk freely like **Siri or Gemini** in Dutch — powered automatically online with **no API key needed**, plus instant offline fallback.
+- **Pre-Rendered Studio `nl-BE` Audio Pack (`assets/audio/`):** Normal & slow (`0.72x`) Belgian Flemish clips bundled right inside the APK so every **Listen** button plays instantaneously on any phone.
+- **Embedded Belgian Neural Voices (`assets/models/`):** On-device `vits-piper-nl_BE-nathalie-medium` (Female) and `vits-piper-nl_BE-rdh-medium` (Male) via `sherpa-onnx` so even live dynamic AI responses speak authentic Belgian Dutch with zero system TTS downloads required.
+- **On-Device Whisper Dutch ASR Fallback:** Automatic `sherpa-onnx-whisper-tiny` Dutch speech recognition fallback if Google Voice typing is unavailable on your Android phone.
 
 ---
 
-## Privacy & Security
-- Zero ads, zero analytics, zero trackers, and `usesCleartextTraffic="false"` (`network_security_config.xml`).
-- Any optional Gemini API key is stored locally on your device only via `SharedPreferences` (`allowBackup="false"`) and sent only to Google's official HTTPS/WSS Gemini endpoints.
-- All APKs built by [GitHub Actions](.github/workflows/build-android.yml) are compiled from clean source, tested, zipaligned, and verified with `apksigner` using a permanent private release keystore kept off-repo.
+## 4 Core Experiences
+1. **Praat (Live Siri/Gemini-Style Dutch Voice Agent):**
+   - Big glowing Orb + **SPREEK NU** button, continuous hands-free follow-up loop (**Doorlopend Siri**), instant slow `0.72x` replay, Standard Dutch expansion, and clickable word-by-word *Tussentaal* X-Ray breakdown.
+2. **Leerpad (Duolingo-Style 8-Unit Flemish Course):**
+   - 8 structured Units covering Greetings, Market (*patatten, ajuin, witloof, Bancontact*), Bakery (*pistolets, gesneden brood*), Doctor & Hospital (*spoed, mutualiteit, klever, doktersbriefje*), Pharmacy (*voorschrift, frigo*), Municipality & Transit, Real *Tussentaal*, and Daily Stories.
+   - 5 interactive exercise modes: Listen & Pick, Build Sentence, Match Pairs, Speak Repeat, and Visual Choice + XP & Streak tracking.
+3. **Situaties (6 Visual Scene Boards, FSRS Quiz & Dictionary):**
+   - Interactive illustrated boards for Market, Hospital body map, Pharmacy, Bakery, Municipality, and NMBS/De Lijn + FSRS-5 spaced-repetition ear quiz + Soft *G* visual airflow guide.
+4. **Profiel (70+ Large Text Mode & Voice Studio):**
+   - One-tap **Normaal / Groot / Extra 70+** live font scaling (`A+`), Male/Female Belgian voice picker (`Nathalie` / `RDH`), speed slider, daylight/dark theme toggle, and 6-axis Belgian comprehension mastery radar.

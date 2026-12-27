@@ -21,11 +21,30 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Python 3.11 & audio tools
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python audio & HF dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          pip install -q edge-tts piper-tts huggingface_hub
+
       - name: Set up Flutter stable
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
+      - name: Download Belgian neural voices, Whisper ASR & pre-render nl-BE MP3 pack
+        run: |
+          python3 tool/fetch_models.py
+          dart tool/export_audio_texts.dart
+          python3 tool/generate_audio_pack.py
+          du -sh assets/models assets/audio
 
       - name: Generate Android Gradle wrapper preserving custom Kotlin & res
         run: |
@@ -43,12 +62,20 @@ jobs:
             mkdir -p android/app/src/main/res android/app/src/main/kotlin
             cp -r /tmp/aura_backup/res/* android/app/src/main/res/
             cp -r /tmp/aura_backup/kotlin/* android/app/src/main/kotlin/
-            if [ -f android/app/build.gradle.kts ]; then
-              sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts || true
-            elif [ -f android/app/build.gradle ]; then
-              sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle || true
-              sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle || true
-            fi
+            python3 - <<'PY'
+          from pathlib import Path
+          kts = Path("android/app/build.gradle.kts")
+          if kts.exists():
+              txt = kts.read_text()
+              txt = txt.replace("minSdk = flutter.minSdkVersion", "minSdk = 24")
+              if "noCompress" not in txt and "android {" in txt:
+                  txt = txt.replace(
+                      "android {",
+                      'android {\n    androidResources {\n        noCompress += listOf("onnx", "mp3", "zip")\n    }',
+                      1,
+                  )
+              kts.write_text(txt)
+          PY
           fi
 
       - name: Resolve dependencies & run static analyzer
@@ -98,6 +125,7 @@ jobs:
 
       - name: Generate SHA-256 integrity checksum
         run: |
+          ls -lh AURA-Vlaams-release.apk
           sha256sum AURA-Vlaams-release.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 

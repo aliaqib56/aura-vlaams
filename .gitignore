@@ -3,9 +3,17 @@
 .packages
 .pub-cache/
 .pub/
+.hf_cache/
 build/
 release/*.apk
 !release/SHA256SUMS.txt
+assets/audio/*.mp3
+assets/audio/*.wav
+assets/models/*.onnx
+assets/models/*.onnx.json
+assets/models/*.txt
+assets/models/*.zip
+tool/audio_texts.json
 *.iml
 android/.gradle/
 android/local.properties

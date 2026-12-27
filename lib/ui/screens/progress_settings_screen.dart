@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/models/duolingo_models.dart';
 import '../../core/models/vlaams_models.dart';
+import '../../platform/sherpa_speech_engine.dart';
 import '../../state/aura_controller.dart';
 import '../theme/aura_theme.dart';
 import '../widgets/phonetic_radar_painter.dart';
@@ -62,6 +64,166 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
         ),
         const SizedBox(height: 12),
 
+        // 70+ Readability & Text Scale Card
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AuraColors.auraTeal.withValues(alpha: 0.45)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.text_fields_rounded, color: AuraColors.auraTealDeep),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Tekstgrootte & Leesbaarheid (70+)',
+                      style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final item in const [
+                    (TextScalePreset.normal, 'Normaal'),
+                    (TextScalePreset.large, 'Groot'),
+                    (TextScalePreset.extraLarge, 'Extra 70+'),
+                  ])
+                    ChoiceChip(
+                      label: Text(
+                        item.$2,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      selected: c.textScalePreset == item.$1,
+                      onSelected: (_) => c.setTextScalePreset(item.$1),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
+        // Belgian Neural Voice & Offline Whisper Engine Status
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: (c.hasBelgianNeuralVoice || c.hasBundledAudio
+                      ? AuraColors.emeraldOk
+                      : AuraColors.flandersGold)
+                  .withValues(alpha: 0.45),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    c.hasBelgianNeuralVoice || c.hasBundledAudio
+                        ? Icons.verified_user_rounded
+                        : Icons.record_voice_over_rounded,
+                    color: c.hasBelgianNeuralVoice || c.hasBundledAudio
+                        ? AuraColors.emeraldOk
+                        : AuraColors.flandersGoldDeep,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      c.hasBelgianNeuralVoice
+                          ? 'Ingebouwde Vlaamse Stem Actief (nl-BE)'
+                          : 'Audio-status: ${c.hasBundledAudio ? "Bundled Audio + TTS" : c.capabilities.activeLocale}',
+                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  Chip(
+                    label: Text(
+                      c.hasBundledAudio ? 'MP3 Pakket Klaar' : 'MP3 Pakket',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                  Chip(
+                    label: Text(
+                      c.hasBelgianNeuralVoice ? 'Piper nl-BE Neuraal' : 'Systeem TTS',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                  Chip(
+                    label: Text(
+                      c.hasOfflineWhisper ? 'Offline Whisper NL' : 'Google STT',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Kies Belgische Stem:',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  ChoiceChip(
+                    label: const Text('Nathalie (Vrouw nl-BE)'),
+                    selected: c.voiceProfile == BelgianVoiceProfile.nathalieFemale,
+                    onSelected: (_) =>
+                        c.setVoiceProfile(BelgianVoiceProfile.nathalieFemale),
+                  ),
+                  ChoiceChip(
+                    label: const Text('RDH (Man nl-BE)'),
+                    selected: c.voiceProfile == BelgianVoiceProfile.rdhMale,
+                    onSelected: (_) => c.setVoiceProfile(BelgianVoiceProfile.rdhMale),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.icon(
+                    onPressed: () => c.speakText(
+                      'Goeiedag! Alles goe me u? Welkom in Vlaanderen.',
+                      overrideRate: c.speechRate,
+                    ),
+                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                    label: const Text('Test Vlaamse Stem'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: c.openAndroidTtsSettings,
+                    icon: const Icon(Icons.settings_voice_rounded, size: 18),
+                    label: const Text('Android TTS Opties'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
         // Mastery Radar Card
         Container(
           padding: const EdgeInsets.all(16),
@@ -85,10 +247,10 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '${c.totalTurnsPracticed} beurten',
+                    '${c.xpPoints} XP • ${c.totalTurnsPracticed}x',
                     style: const TextStyle(
-                      color: AuraColors.auraTeal,
-                      fontWeight: FontWeight.w700,
+                      color: AuraColors.auraTealDeep,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
@@ -111,77 +273,7 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
 
         const SizedBox(height: 14),
 
-        // Belgian Voice & Acoustic Hardware Diagnostics
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: (c.capabilities.hasBelgianVoice
-                      ? AuraColors.emeraldOk
-                      : AuraColors.flandersGold)
-                  .withValues(alpha: 0.45),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    c.capabilities.hasBelgianVoice
-                        ? Icons.verified_user_rounded
-                        : Icons.record_voice_over_rounded,
-                    color: c.capabilities.hasBelgianVoice
-                        ? AuraColors.emeraldOk
-                        : AuraColors.flandersGold,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      c.capabilities.hasBelgianVoice
-                          ? 'Belgisch-Nederlands (nl-BE) stem actief'
-                          : 'Actieve TTS-taal: ${c.capabilities.activeLocale}',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                c.capabilities.hasBelgianVoice
-                    ? 'Android gebruikt een echte Vlaamse (nl-BE) stem met woord-voor-woord synchronisatie.'
-                    : 'Tip: Download gratis "Nederlands (België)" spraakdata in Android TTS-instellingen voor het meest authentieke Vlaamse accent.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: c.openAndroidTtsSettings,
-                    icon: const Icon(Icons.settings_voice_rounded, size: 17),
-                    label: const Text('Android nl-BE Stem Instellen'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => c.speakText(
-                      'Goeiedag! Alles goe me u? Welkom in Vlaanderen.',
-                      overrideRate: c.speechRate,
-                    ),
-                    icon: const Icon(Icons.play_arrow_rounded, size: 17),
-                    label: const Text('Test Vlaamse Stem'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-
-        const SizedBox(height: 14),
-
-        // Tussentaal Register & Theme Settings
+        // Tussentaal Register, Speed & Theme Settings
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -199,31 +291,24 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<int>(
-                  showSelectedIcon: false,
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  segments: const [
-                    ButtonSegment(
-                      value: 0,
-                      label: Text('Klaar NL', style: TextStyle(fontSize: 12)),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final reg in const [
+                    (0, 'Klaar NL'),
+                    (1, 'Licht Vlaams'),
+                    (2, 'Tussentaal'),
+                  ])
+                    ChoiceChip(
+                      label: Text(
+                        reg.$2,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      selected: c.tussentaalLevel == reg.$1,
+                      onSelected: (_) => c.setTussentaalLevel(reg.$1),
                     ),
-                    ButtonSegment(
-                      value: 1,
-                      label: Text('Licht Vlaams', style: TextStyle(fontSize: 12)),
-                    ),
-                    ButtonSegment(
-                      value: 2,
-                      label: Text('Tussentaal', style: TextStyle(fontSize: 12)),
-                    ),
-                  ],
-                  selected: {c.tussentaalLevel},
-                  onSelectionChanged: (s) => c.setTussentaalLevel(s.first),
-                ),
+                ],
               ),
               const SizedBox(height: 14),
               Row(
@@ -234,7 +319,7 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
                     '${c.speechRate.toStringAsFixed(2)}x',
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: AuraColors.auraTeal,
+                      color: AuraColors.auraTealDeep,
                     ),
                   ),
                 ],
@@ -248,8 +333,8 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Belgian Midnight Donker Thema'),
-                subtitle: const Text('Zet uit voor Flemish Daylight bij fel zonlicht op de markt'),
+                title: const Text('Donker Thema (Midnight Aura)'),
+                subtitle: const Text('Standaard uit voor extra hoge leesbaarheid bij daglicht'),
                 value: c.darkMode,
                 onChanged: (_) => c.toggleTheme(),
               ),
@@ -259,78 +344,73 @@ class _ProgressSettingsScreenState extends State<ProgressSettingsScreen> {
 
         const SizedBox(height: 14),
 
-        // Gemini AI & Live Voice Studio (Optional)
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
+        // Optional Pro Gemini Live Key (Collapsed so normal users aren't confused!)
+        Card(
+          color: isDark ? AuraColors.cardDark : AuraColors.surfaceLight,
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AuraColors.auraViolet.withValues(alpha: 0.45),
-            ),
+            side: BorderSide(color: AuraColors.auraViolet.withValues(alpha: 0.45)),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: ExpansionTile(
+            leading: const Icon(Icons.auto_awesome_rounded, color: AuraColors.auraViolet),
+            title: const Text(
+              'Geavanceerd: Eigen Gemini Live API (Optioneel)',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5),
+            ),
+            subtitle: const Text(
+              'Niet nodig! De app werkt standaard direct gratis online.',
+              style: TextStyle(fontSize: 12.5),
+            ),
             children: [
-              const Row(
-                children: [
-                  Icon(Icons.auto_awesome_rounded, color: AuraColors.auraViolet),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'AURA Live AI Studio (Gemini Live API)',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'De app werkt 100% zonder sleutel via de ingebouwde Vlaamse coach. Voeg optioneel uw eigen Gemini API-sleutel toe voor grenzeloze vrije discussies en live full-duplex Gemini spraak.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: _apiKeyCtrl,
-                obscureText: _obscureKey,
-                decoration: InputDecoration(
-                  labelText: 'Gemini API Key (optioneel, enkel lokaal bewaard)',
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: Icon(_obscureKey ? Icons.visibility : Icons.visibility_off),
-                    onPressed: () => setState(() => _obscureKey = !_obscureKey),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  FilledButton(
-                    onPressed: () async {
-                      await c.setGeminiApiKey(_apiKeyCtrl.text);
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            c.geminiApiKey.isEmpty
-                                ? 'Sleutel gewist — Offline Vlaams Coach actief.'
-                                : 'Gemini sleutel opgeslagen op dit toestel!',
-                          ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextField(
+                      controller: _apiKeyCtrl,
+                      obscureText: _obscureKey,
+                      decoration: InputDecoration(
+                        labelText: 'Optionele Gemini API Key',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          icon: Icon(_obscureKey ? Icons.visibility : Icons.visibility_off),
+                          onPressed: () => setState(() => _obscureKey = !_obscureKey),
                         ),
-                      );
-                    },
-                    child: const Text('Sleutel opslaan'),
-                  ),
-                  const SizedBox(width: 10),
-                  if (c.geminiApiKey.isNotEmpty)
-                    TextButton(
-                      onPressed: () async {
-                        _apiKeyCtrl.clear();
-                        await c.setGeminiApiKey('');
-                      },
-                      child: const Text('Wissen'),
+                      ),
                     ),
-                ],
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        FilledButton(
+                          onPressed: () async {
+                            await c.setGeminiApiKey(_apiKeyCtrl.text);
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  c.geminiApiKey.isEmpty
+                                      ? 'Standaard gratis AURA Online AI actief.'
+                                      : 'Eigen Gemini sleutel opgeslagen.',
+                                ),
+                              ),
+                            );
+                          },
+                          child: const Text('Opslaan'),
+                        ),
+                        const SizedBox(width: 10),
+                        if (c.geminiApiKey.isNotEmpty)
+                          TextButton(
+                            onPressed: () async {
+                              _apiKeyCtrl.clear();
+                              await c.setGeminiApiKey('');
+                            },
+                            child: const Text('Wissen'),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -17,6 +17,7 @@
     android:label="AURA Vlaams"
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher"
+    android:largeHeap="true"
     android:allowBackup="false"
     android:fullBackupContent="false"
     android:usesCleartextTraffic="false"

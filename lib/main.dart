@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'state/aura_controller.dart';
-import 'ui/screens/listening_lab_screen.dart';
+import 'ui/screens/duolingo_path_screen.dart';
 import 'ui/screens/live_coach_screen.dart';
 import 'ui/screens/progress_settings_screen.dart';
-import 'ui/screens/scenarios_screen.dart';
+import 'ui/screens/situations_hub_screen.dart';
 import 'ui/theme/aura_theme.dart';
 
 void main() {
@@ -25,7 +25,6 @@ class AuraVlaamsApp extends StatefulWidget {
 class _AuraVlaamsAppState extends State<AuraVlaamsApp> {
   late final AuraController _controller;
   late final bool _ownsController;
-  int _tabIndex = 0;
 
   @override
   void initState() {
@@ -64,16 +63,38 @@ class _AuraVlaamsAppState extends State<AuraVlaamsApp> {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
+          builder: (context, child) {
+            final mq = MediaQuery.of(context);
+            return MediaQuery(
+              data: mq.copyWith(
+                textScaler: TextScaler.linear(_controller.textScaleFactor),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           home: Scaffold(
             appBar: AppBar(
               title: const Row(
                 children: [
-                  Icon(Icons.waves_rounded, color: AuraColors.auraTeal),
+                  Icon(Icons.waves_rounded, color: AuraColors.auraTealDeep),
                   SizedBox(width: 8),
-                  Text('AURA Vlaams'),
+                  Flexible(
+                    child: Text(
+                      'AURA Vlaams',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
               actions: [
+                TextButton.icon(
+                  onPressed: _controller.cycleTextScalePreset,
+                  icon: const Icon(Icons.format_size_rounded, size: 20),
+                  label: const Text(
+                    'A+',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
                 IconButton(
                   tooltip: 'Wissel thema',
                   onPressed: _controller.toggleTheme,
@@ -87,23 +108,28 @@ class _AuraVlaamsAppState extends State<AuraVlaamsApp> {
             ),
             body: SafeArea(
               child: IndexedStack(
-                index: _tabIndex,
+                index: _controller.activeTabIndex,
                 children: [
                   LiveCoachScreen(controller: _controller),
-                  ScenariosScreen(controller: _controller),
-                  ListeningLabScreen(controller: _controller),
+                  DuolingoPathScreen(controller: _controller),
+                  SituationsHubScreen(controller: _controller),
                   ProgressSettingsScreen(controller: _controller),
                 ],
               ),
             ),
             bottomNavigationBar: NavigationBar(
-              selectedIndex: _tabIndex,
-              onDestinationSelected: (idx) => setState(() => _tabIndex = idx),
+              selectedIndex: _controller.activeTabIndex,
+              onDestinationSelected: _controller.setTabIndex,
               destinations: const [
                 NavigationDestination(
                   icon: Icon(Icons.mic_none_rounded),
                   selectedIcon: Icon(Icons.mic_rounded),
-                  label: 'Spreek',
+                  label: 'Praat',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.route_outlined),
+                  selectedIcon: Icon(Icons.route_rounded),
+                  label: 'Leerpad',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.storefront_outlined),
@@ -111,14 +137,9 @@ class _AuraVlaamsAppState extends State<AuraVlaamsApp> {
                   label: 'Situaties',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.hearing_outlined),
-                  selectedIcon: Icon(Icons.hearing_rounded),
-                  label: 'Kraak Code',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.insights_outlined),
-                  selectedIcon: Icon(Icons.insights_rounded),
-                  label: 'Aura',
+                  icon: Icon(Icons.person_outline_rounded),
+                  selectedIcon: Icon(Icons.person_rounded),
+                  label: 'Profiel',
                 ),
               ],
             ),

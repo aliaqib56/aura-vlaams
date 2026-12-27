@@ -166,12 +166,14 @@ class ProsodicChunkBar extends StatelessWidget {
                         color: palette[i % palette.length],
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        chunks[i],
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Theme.of(context).colorScheme.onSurface,
+                      Flexible(
+                        child: Text(
+                          chunks[i],
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
                         ),
                       ),
                     ],

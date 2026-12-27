@@ -7,7 +7,9 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.AudioTrack
+import android.media.MediaPlayer
 import android.media.MediaRecorder
+import android.media.PlaybackParams
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
@@ -27,10 +29,13 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.io.FileOutputStream
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.zip.ZipInputStream
 
 class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
   companion object {
@@ -39,7 +44,6 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
     private const val PCM_MIC_CHANNEL = "com.auravlaams.app/pcm_mic"
     private const val REQUEST_RECORD_AUDIO = 4410
     private const val INPUT_SAMPLE_RATE = 16000
-    private const val OUTPUT_SAMPLE_RATE = 24000
   }
 
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -55,6 +59,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
   private var currentSpeechRate = 0.90f
   private var currentPitch = 1.0f
 
+  private var assetPlayer: MediaPlayer? = null
   private var speechRecognizer: SpeechRecognizer? = null
   private var isSttListening = false
 
@@ -65,6 +70,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
   private var micThread: Thread? = null
 
   private var audioTrack: AudioTrack? = null
+  private var currentPlayerSampleRate = 24000
   private val pcmPlayQueue = LinkedBlockingQueue<ByteArray>()
   private val isPlayerRunning = AtomicBoolean(false)
   private var playerThread: Thread? = null
@@ -102,6 +108,13 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
           "getCapabilities" -> result.success(getCapabilitiesMap())
           "hasMicPermission" -> result.success(hasMicPermission())
           "requestMicPermission" -> requestMicPermission(result)
+          "prepareModels" -> prepareModelsAsync(result)
+          "playAssetAudio" -> {
+            val assetPath = call.argument<String>("assetPath") ?: ""
+            val rate = (call.argument<Double>("rate") ?: 1.0).toFloat()
+            val id = call.argument<String>("utteranceId") ?: UUID.randomUUID().toString()
+            playAssetAudio(assetPath, rate, id, result)
+          }
           "speak" -> {
             val text = call.argument<String>("text") ?: ""
             val rate = (call.argument<Double>("rate") ?: 0.90).toFloat()
@@ -110,7 +123,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
             speakText(text, rate, pitch, id, result)
           }
           "stopSpeak" -> {
-            tts?.stop()
+            stopAllPlayback()
             result.success(true)
           }
           "startListening" -> {
@@ -130,18 +143,29 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
             result.success(true)
           }
           "startPcmPlayer" -> {
-            startPcmPlayer()
+            val sampleRate = call.argument<Int>("sampleRate") ?: 24000
+            startPcmPlayer(sampleRate)
             result.success(true)
           }
           "playPcmChunk" -> {
             val bytes = call.argument<ByteArray>("bytes")
+            val sampleRate = call.argument<Int>("sampleRate") ?: currentPlayerSampleRate
+            val utteranceId = call.argument<String>("utteranceId") ?: "pcm"
             if (bytes != null && bytes.isNotEmpty()) {
-              if (!isPlayerRunning.get()) {
-                startPcmPlayer()
+              if (!isPlayerRunning.get() || currentPlayerSampleRate != sampleRate) {
+                stopPcmPlayer()
+                startPcmPlayer(sampleRate)
               }
+              emitSpeechEvent(mapOf("type" to "tts_start", "id" to utteranceId))
               pcmPlayQueue.offer(bytes)
             }
             result.success(true)
+          }
+          "playCompletePcm" -> {
+            val bytes = call.argument<ByteArray>("bytes")
+            val sampleRate = call.argument<Int>("sampleRate") ?: 22050
+            val utteranceId = call.argument<String>("utteranceId") ?: "sherpa"
+            playCompletePcm(bytes, sampleRate, utteranceId, result)
           }
           "flushPcmPlayer" -> {
             flushPcmPlayer()
@@ -158,6 +182,224 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
           else -> result.notImplemented()
         }
       }
+  }
+
+  private fun prepareModelsAsync(result: MethodChannel.Result) {
+    Thread {
+      try {
+        val baseDir = File(filesDir, "aura_models_v2")
+        if (!baseDir.exists()) baseDir.mkdirs()
+
+        val flagFile = File(baseDir, "ready.flag")
+        val assetPrefix = "flutter_assets/assets/models"
+        val assetList = try {
+          assets.list(assetPrefix) ?: emptyArray()
+        } catch (_: Exception) {
+          emptyArray()
+        }
+
+        if (!flagFile.exists() && assetList.isNotEmpty()) {
+          val buffer = ByteArray(65536)
+          for (name in assetList) {
+            val fullAssetPath = "$assetPrefix/$name"
+            if (name == "espeak-ng-data.zip") {
+              val espeakOut = File(baseDir, "espeak-ng-data")
+              if (!espeakOut.exists()) espeakOut.mkdirs()
+              assets.open(fullAssetPath).use { raw ->
+                ZipInputStream(raw).use { zis ->
+                  var entry = zis.nextEntry
+                  while (entry != null) {
+                    val outFile = File(espeakOut, entry.name)
+                    if (outFile.canonicalPath.startsWith(espeakOut.canonicalPath)) {
+                      if (entry.isDirectory) {
+                        outFile.mkdirs()
+                      } else {
+                        outFile.parentFile?.mkdirs()
+                        FileOutputStream(outFile).use { fos ->
+                          var len: Int
+                          while (zis.read(buffer).also { len = it } > 0) {
+                            fos.write(buffer, 0, len)
+                          }
+                        }
+                      }
+                    }
+                    zis.closeEntry()
+                    entry = zis.nextEntry
+                  }
+                }
+              }
+            } else {
+              val outFile = File(baseDir, name)
+              if (!outFile.exists() || outFile.length() == 0L) {
+                assets.open(fullAssetPath).use { inp ->
+                  FileOutputStream(outFile).use { fos ->
+                    var len: Int
+                    while (inp.read(buffer).also { len = it } > 0) {
+                      fos.write(buffer, 0, len)
+                    }
+                  }
+                }
+              }
+            }
+          }
+          if (File(baseDir, "nl_BE-nathalie-medium.onnx").exists() ||
+            File(baseDir, "nl_BE-rdh-medium.onnx").exists()
+          ) {
+            flagFile.writeText("ok")
+          }
+        }
+
+        val info = mapOf(
+          "dir" to baseDir.absolutePath,
+          "nathalieModel" to File(baseDir, "nl_BE-nathalie-medium.onnx").absolutePath,
+          "nathalieTokens" to File(baseDir, "nl_BE-nathalie-medium.tokens.txt").absolutePath,
+          "rdhModel" to File(baseDir, "nl_BE-rdh-medium.onnx").absolutePath,
+          "rdhTokens" to File(baseDir, "nl_BE-rdh-medium.tokens.txt").absolutePath,
+          "espeakDir" to File(baseDir, "espeak-ng-data").absolutePath,
+          "whisperEncoder" to File(baseDir, "tiny-encoder.int8.onnx").absolutePath,
+          "whisperDecoder" to File(baseDir, "tiny-decoder.int8.onnx").absolutePath,
+          "whisperTokens" to File(baseDir, "tiny-tokens.txt").absolutePath,
+          "hasNathalie" to File(baseDir, "nl_BE-nathalie-medium.onnx").exists(),
+          "hasRdh" to File(baseDir, "nl_BE-rdh-medium.onnx").exists(),
+          "hasWhisper" to File(baseDir, "tiny-encoder.int8.onnx").exists(),
+          "hasEspeak" to File(baseDir, "espeak-ng-data").exists()
+        )
+        mainHandler.post { result.success(info) }
+      } catch (e: Exception) {
+        mainHandler.post {
+          result.success(mapOf("error" to (e.message ?: "extract failed"), "hasNathalie" to false))
+        }
+      }
+    }.start()
+  }
+
+  private fun playAssetAudio(
+    assetPath: String,
+    rate: Float,
+    utteranceId: String,
+    result: MethodChannel.Result
+  ) {
+    if (assetPath.isEmpty()) {
+      result.success(false)
+      return
+    }
+    stopAllPlayback()
+    try {
+      val afd = assets.openFd("flutter_assets/$assetPath")
+      val player = MediaPlayer().apply {
+        setAudioAttributes(
+          AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        )
+        setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+        afd.close()
+        setOnPreparedListener { mp ->
+          try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+              val safeRate = rate.coerceIn(0.60f, 1.30f)
+              if (safeRate != 1.0f) {
+                mp.playbackParams = PlaybackParams().setSpeed(safeRate)
+              }
+            }
+          } catch (_: Exception) {}
+          emitSpeechEvent(mapOf("type" to "tts_start", "id" to utteranceId))
+          mp.start()
+        }
+        setOnCompletionListener { mp ->
+          emitSpeechEvent(mapOf("type" to "tts_done", "id" to utteranceId))
+          mp.release()
+          if (assetPlayer === mp) assetPlayer = null
+        }
+        setOnErrorListener { mp, _, _ ->
+          emitSpeechEvent(mapOf("type" to "tts_error", "id" to utteranceId))
+          mp.release()
+          if (assetPlayer === mp) assetPlayer = null
+          true
+        }
+        prepareAsync()
+      }
+      assetPlayer = player
+      result.success(true)
+    } catch (_: Exception) {
+      result.success(false)
+    }
+  }
+
+  private fun playCompletePcm(
+    bytes: ByteArray?,
+    sampleRate: Int,
+    utteranceId: String,
+    result: MethodChannel.Result
+  ) {
+    if (bytes == null || bytes.isEmpty()) {
+      result.success(false)
+      return
+    }
+    stopAllPlayback()
+    result.success(true)
+    Thread {
+      var track: AudioTrack? = null
+      try {
+        val minBuf = AudioTrack.getMinBufferSize(
+          sampleRate,
+          AudioFormat.CHANNEL_OUT_MONO,
+          AudioFormat.ENCODING_PCM_16BIT
+        ).coerceAtLeast(4096)
+
+        track = AudioTrack.Builder()
+          .setAudioAttributes(
+            AudioAttributes.Builder()
+              .setUsage(AudioAttributes.USAGE_MEDIA)
+              .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+              .build()
+          )
+          .setAudioFormat(
+            AudioFormat.Builder()
+              .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+              .setSampleRate(sampleRate)
+              .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+              .build()
+          )
+          .setBufferSizeInBytes(minBuf * 2)
+          .setTransferMode(AudioTrack.MODE_STREAM)
+          .build()
+
+        audioTrack = track
+        emitSpeechEvent(mapOf("type" to "tts_start", "id" to utteranceId))
+        track.play()
+
+        var offset = 0
+        val chunkSize = 4096
+        while (offset < bytes.size && audioTrack === track) {
+          val len = minOf(chunkSize, bytes.size - offset)
+          track.write(bytes, offset, len)
+          offset += len
+        }
+        emitSpeechEvent(mapOf("type" to "tts_done", "id" to utteranceId))
+      } catch (_: Exception) {
+        emitSpeechEvent(mapOf("type" to "tts_error", "id" to utteranceId))
+      } finally {
+        try {
+          track?.stop()
+          track?.release()
+        } catch (_: Exception) {}
+        if (audioTrack === track) audioTrack = null
+      }
+    }.start()
+  }
+
+  private fun stopAllPlayback() {
+    try {
+      tts?.stop()
+    } catch (_: Exception) {}
+    try {
+      assetPlayer?.stop()
+      assetPlayer?.release()
+    } catch (_: Exception) {}
+    assetPlayer = null
+    stopPcmPlayer()
   }
 
   override fun onInit(status: Int) {
@@ -317,6 +559,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
       result.success(false)
       return
     }
+    stopAllPlayback()
     stopSttListening()
     currentSpeechRate = rate.coerceIn(0.55f, 1.35f)
     currentPitch = pitch.coerceIn(0.8f, 1.2f)
@@ -340,7 +583,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
       emitSpeechEvent(mapOf("type" to "stt_error", "code" to -2, "message" to "Speech recognition unavailable"))
       return
     }
-    tts?.stop()
+    stopAllPlayback()
     if (speechRecognizer == null) {
       speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
         setRecognitionListener(object : RecognitionListener {
@@ -393,7 +636,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
       putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, locale)
       putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
       putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-      putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1700L)
+      putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1800L)
     }
     try {
       speechRecognizer?.startListening(intent)
@@ -447,7 +690,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
       isMicStreaming.set(true)
 
       micThread = Thread {
-        val buf = ByteArray(1280) // 40 ms @ 16kHz 16-bit mono
+        val buf = ByteArray(1280)
         while (isMicStreaming.get()) {
           val read = record.read(buf, 0, buf.size)
           if (read > 0) {
@@ -484,10 +727,11 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
     audioRecord = null
   }
 
-  private fun startPcmPlayer() {
+  private fun startPcmPlayer(sampleRate: Int) {
     if (isPlayerRunning.get()) return
+    currentPlayerSampleRate = sampleRate
     val minBuf = AudioTrack.getMinBufferSize(
-      OUTPUT_SAMPLE_RATE,
+      sampleRate,
       AudioFormat.CHANNEL_OUT_MONO,
       AudioFormat.ENCODING_PCM_16BIT
     ).coerceAtLeast(4800)
@@ -502,7 +746,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
       .setAudioFormat(
         AudioFormat.Builder()
           .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-          .setSampleRate(OUTPUT_SAMPLE_RATE)
+          .setSampleRate(sampleRate)
           .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
           .build()
       )
@@ -571,7 +815,7 @@ class MainActivity : FlutterActivity(), TextToSpeech.OnInitListener {
 
   override fun onDestroy() {
     stopPcmMic()
-    stopPcmPlayer()
+    stopAllPlayback()
     try {
       speechRecognizer?.destroy()
       tts?.stop()

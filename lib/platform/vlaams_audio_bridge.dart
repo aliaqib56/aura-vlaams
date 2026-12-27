@@ -48,6 +48,72 @@ class SpeechCapabilities {
   final List<String> dutchVoices;
 }
 
+class ModelPathsInfo {
+  const ModelPathsInfo({
+    required this.dir,
+    required this.nathalieModel,
+    required this.nathalieTokens,
+    required this.rdhModel,
+    required this.rdhTokens,
+    required this.espeakDir,
+    required this.whisperEncoder,
+    required this.whisperDecoder,
+    required this.whisperTokens,
+    required this.hasNathalie,
+    required this.hasRdh,
+    required this.hasWhisper,
+    required this.hasEspeak,
+  });
+
+  factory ModelPathsInfo.empty() => const ModelPathsInfo(
+        dir: '',
+        nathalieModel: '',
+        nathalieTokens: '',
+        rdhModel: '',
+        rdhTokens: '',
+        espeakDir: '',
+        whisperEncoder: '',
+        whisperDecoder: '',
+        whisperTokens: '',
+        hasNathalie: false,
+        hasRdh: false,
+        hasWhisper: false,
+        hasEspeak: false,
+      );
+
+  factory ModelPathsInfo.fromMap(Map<Object?, Object?> map) {
+    return ModelPathsInfo(
+      dir: map['dir']?.toString() ?? '',
+      nathalieModel: map['nathalieModel']?.toString() ?? '',
+      nathalieTokens: map['nathalieTokens']?.toString() ?? '',
+      rdhModel: map['rdhModel']?.toString() ?? '',
+      rdhTokens: map['rdhTokens']?.toString() ?? '',
+      espeakDir: map['espeakDir']?.toString() ?? '',
+      whisperEncoder: map['whisperEncoder']?.toString() ?? '',
+      whisperDecoder: map['whisperDecoder']?.toString() ?? '',
+      whisperTokens: map['whisperTokens']?.toString() ?? '',
+      hasNathalie: map['hasNathalie'] == true,
+      hasRdh: map['hasRdh'] == true,
+      hasWhisper: map['hasWhisper'] == true,
+      hasEspeak: map['hasEspeak'] == true,
+    );
+  }
+
+  final String dir;
+  final String nathalieModel;
+  final String nathalieTokens;
+  final String rdhModel;
+  final String rdhTokens;
+  final String espeakDir;
+  final String whisperEncoder;
+  final String whisperDecoder;
+  final String whisperTokens;
+  final bool hasNathalie;
+  final bool hasRdh;
+  final bool hasWhisper;
+  final bool hasEspeak;
+}
+
 class SpeechBridgeEvent {
   const SpeechBridgeEvent({
     required this.type,
@@ -68,9 +134,9 @@ class SpeechBridgeEvent {
   final String utteranceId;
 }
 
-/// Platform bridge connecting Flutter UI to native Android nl-BE TextToSpeech
-/// (with word-range live highlighting), nl-BE SpeechRecognizer, and raw
-/// 16kHz/24kHz PCM audio hardware with AcousticEchoCanceler.
+/// Platform bridge connecting Flutter UI to native Android MediaPlayer (bundled
+/// nl-BE MP3 clips), AudioTrack (Sherpa-ONNX Belgian Piper PCM + Gemini Live),
+/// TextToSpeech, SpeechRecognizer, and 16kHz PCM Mic capture.
 class VlaamsAudioBridge {
   static const MethodChannel _method =
       MethodChannel('com.auravlaams.app/speech');
@@ -129,10 +195,54 @@ class VlaamsAudioBridge {
     return SpeechCapabilities.fallback();
   }
 
+  Future<ModelPathsInfo> prepareModels() async {
+    try {
+      final res = await _method.invokeMethod<Map<Object?, Object?>>(
+        'prepareModels',
+      );
+      if (res != null) return ModelPathsInfo.fromMap(res);
+    } catch (_) {}
+    return ModelPathsInfo.empty();
+  }
+
   Future<bool> ensureMicPermission() async {
     try {
       final granted = await _method.invokeMethod<bool>('requestMicPermission');
       return granted ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> playAssetAudio(
+    String assetPath, {
+    double rate = 1.0,
+    String utteranceId = 'asset',
+  }) async {
+    try {
+      final ok = await _method.invokeMethod<bool>('playAssetAudio', {
+        'assetPath': assetPath,
+        'rate': rate,
+        'utteranceId': utteranceId,
+      });
+      return ok ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> playCompletePcm(
+    Uint8List pcmBytes, {
+    required int sampleRate,
+    String utteranceId = 'sherpa',
+  }) async {
+    try {
+      final ok = await _method.invokeMethod<bool>('playCompletePcm', {
+        'bytes': pcmBytes,
+        'sampleRate': sampleRate,
+        'utteranceId': utteranceId,
+      });
+      return ok ?? false;
     } catch (_) {
       return false;
     }
@@ -191,11 +301,34 @@ class VlaamsAudioBridge {
         onError: (_) {},
       );
       final ok = await _method.invokeMethod<bool>('startPcmMic');
-      await _method.invokeMethod<bool>('startPcmPlayer');
+      await _method.invokeMethod<bool>('startPcmPlayer', {'sampleRate': 24000});
       return ok ?? false;
     } catch (_) {
       return false;
     }
+  }
+
+  Future<bool> startPcmMicOnly() async {
+    try {
+      _micSub ??= _pcmMic.receiveBroadcastStream().listen(
+        (dynamic chunk) {
+          if (chunk is Uint8List) {
+            _pcmMicController.add(chunk);
+          }
+        },
+        onError: (_) {},
+      );
+      final ok = await _method.invokeMethod<bool>('startPcmMic');
+      return ok ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> stopPcmMicOnly() async {
+    try {
+      await _method.invokeMethod<bool>('stopPcmMic');
+    } catch (_) {}
   }
 
   Future<void> stopPcmStreaming() async {
@@ -207,7 +340,10 @@ class VlaamsAudioBridge {
 
   Future<void> playPcmChunk(Uint8List bytes) async {
     try {
-      await _method.invokeMethod<bool>('playPcmChunk', {'bytes': bytes});
+      await _method.invokeMethod<bool>('playPcmChunk', {
+        'bytes': bytes,
+        'sampleRate': 24000,
+      });
     } catch (_) {}
   }
 
